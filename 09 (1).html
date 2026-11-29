@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>БОКС 09 — Детейлинг-мастерская · Санкт-Петербург, наб. Обводного канала, 134</title>
+
+  <!-- Fonts: Manrope (Clean Grotesk) + JetBrains Mono (Technical Specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            graphite: '#111214',
+            graphiteCard: '#181A1E',
+            concrete: '#F2F1ED',
+            concreteDim: '#E6E4DD',
+            concreteCard: '#FAF9F6',
+            caliper: '#C94A22',
+            lineDark: '#262930',
+            lineLight: '#D5D2C9',
+            okGreen: '#2E9B5B',
+          },
+          fontFamily: {
+            sans: ['"Manrope"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-graphite: #111214;
+      --bg-graphite-card: #181A1E;
+      --bg-concrete: #F2F1ED;
+      --bg-concrete-dim: #E6E4DD;
+      --accent: #C94A22;
+      --line-dark: #262930;
+      --line-light: #D5D2C9;
+    }
+
+    html,
+    body {
+      background-color: var(--bg-graphite);
+      color: var(--bg-concrete);
+      font-family: 'Manrope', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle tactile film-grain texture on dark architectural sections */
+    .film-grain {
+      position: relative;
+    }
+    .film-grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+    .film-grain > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Editorial 35mm workshop color grade */
+    .photo-35mm {
+      filter: contrast(1.05) saturate(0.88) brightness(0.95);
+    }
+
+    /* Before / After Paint Inspection Slider */
+    .ba-stage {
+      position: relative;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+    .ba-img-before {
+      filter: contrast(0.84) saturate(0.65) brightness(1.08);
+    }
+    .ba-img-after {
+      filter: contrast(1.15) saturate(0.94) brightness(0.93);
+    }
+    .ba-swirls {
+      background-image:
+        radial-gradient(circle at 36% 45%, rgba(255, 250, 240, 0.24) 0%, rgba(255, 250, 240, 0.06) 24%, transparent 50%),
+        radial-gradient(circle at 66% 58%, rgba(255, 248, 235, 0.16) 0%, transparent 38%),
+        url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-opacity='0.24' stroke-width='0.7'%3E%3Ccircle cx='90' cy='90' r='16' stroke-dasharray='11 8'/%3E%3Ccircle cx='90' cy='90' r='29' stroke-dasharray='17 13'/%3E%3Ccircle cx='90' cy='90' r='44' stroke-dasharray='22 18'/%3E%3Ccircle cx='90' cy='90' r='62' stroke-dasharray='15 24'/%3E%3Ccircle cx='34' cy='40' r='22' stroke-dasharray='10 14'/%3E%3Ccircle cx='144' cy='138' r='28' stroke-dasharray='14 18'/%3E%3Cpath d='M10 34 L62 64 M108 18 L166 50 M22 142 L86 116 M96 154 L154 128' stroke-opacity='0.2'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 100% 100%, 100% 100%, 185px 185px;
+      mix-blend-mode: screen;
+    }
+
+    /* Ticket stub perforation notches */
+    .ticket-stub {
+      position: relative;
+    }
+    .ticket-barcode {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #111214 0px,
+        #111214 2px,
+        transparent 2px,
+        transparent 4px,
+        #111214 4px,
+        #111214 5px,
+        transparent 5px,
+        transparent 8px,
+        #111214 8px,
+        #111214 11px,
+        transparent 11px,
+        transparent 13px
+      );
+    }
+
+    /* Smooth subtle entrance */
+    .fade-in-up {
+      animation: fadeInUp 0.22s ease-out forwards;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Authentic Yandex Maps Canvas & Hybrid Mode Overrides */
+    .ymap-canvas {
+      background-color: #F4F3EE;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+    .ymap-canvas.is-dragging {
+      cursor: grabbing;
+    }
+    .ymap-canvas.is-hybrid {
+      background-color: #202623;
+    }
+    .ymap-canvas.is-hybrid .ym-land { fill: #202623; }
+    .ymap-canvas.is-hybrid .ym-park { fill: #243A2C; stroke: #2D4A37; }
+    .ymap-canvas.is-hybrid .ym-water { fill: #193247; }
+    .ymap-canvas.is-hybrid .ym-water-edge { stroke: #294D6B; }
+    .ymap-canvas.is-hybrid .ym-road-case { stroke: #39403C; }
+    .ymap-canvas.is-hybrid .ym-road-fill { stroke: #4A524E; }
+    .ymap-canvas.is-hybrid .ym-artery-case { stroke: #8F7530; }
+    .ymap-canvas.is-hybrid .ym-artery-fill { stroke: #CCA945; }
+    .ymap-canvas.is-hybrid .ym-bridge { fill: #4A524E; stroke: #636B67; }
+    .ymap-canvas.is-hybrid .ym-bldg-shadow { fill: rgba(0, 0, 0, 0.45); }
+    .ymap-canvas.is-hybrid .ym-bldg-wall { fill: #323836; }
+    .ymap-canvas.is-hybrid .ym-bldg-roof { fill: #414845; stroke: #555E5A; }
+    .ymap-canvas.is-hybrid .ym-bldg-target { fill: #5E4036; stroke: #C94A22; }
+    .ymap-canvas.is-hybrid .ym-txt-street { fill: #F4F3EE; stroke: #181C1A; stroke-width: 3px; paint-order: stroke; }
+    .ymap-canvas.is-hybrid .ym-txt-house { fill: #D7DDD9; }
+    .ymap-canvas.is-hybrid .ym-txt-water { fill: #8EC4EE; }
+
+    .ym-pin-ring {
+      animation: ymPulse 2.4s ease-out infinite;
+    }
+    @keyframes ymPulse {
+      0% { opacity: 0.55; r: 10; }
+      100% { opacity: 0; r: 28; }
+    }
+
+    /* Clean Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111214;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #343840;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+
+<body class="bg-graphite text-concrete selection:bg-caliper selection:text-concrete">
+  <!-- =========================================================
+       1. STICKY MINIMALIST HEADER (DARK GRAPHITE)
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-graphite/95 backdrop-blur-sm border-b border-lineDark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-16 sm:h-[72px] flex items-center justify-between gap-4">
+        <!-- Brand Logo + SPb Tag -->
+        <a href="#" class="flex items-center gap-3 shrink-0 group">
+          <span class="font-sans font-extrabold text-lg sm:text-xl tracking-[0.06em] text-concrete">
+            БОКС 09
+          </span>
+          <span class="hidden sm:inline-block font-mono text-[10px] uppercase tracking-[0.14em] px-2 py-1 rounded border border-lineDark bg-graphiteCard text-concrete/65 group-hover:border-concrete/40 transition-colors">
+            СПБ · ОБВОДНЫЙ 134
+          </span>
+        </a>
+
+        <!-- Desktop Anchor Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-concrete/75">
+          <a href="#inspection" class="hover:text-concrete transition-colors">До/После</a>
+          <a href="#calculator" class="hover:text-concrete transition-colors">Смета</a>
+          <a href="#cases" class="hover:text-concrete transition-colors">Журнал авто</a>
+          <a href="#booking" class="hover:text-concrete transition-colors">Запись</a>
+          <a href="#map-section" class="hover:text-concrete transition-colors">Карта</a>
+        </nav>
+
+        <!-- Phone + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a
+            href="tel:+78124090971"
+            class="hidden sm:inline-flex items-center gap-2 font-mono text-xs text-concrete/85 hover:text-caliper transition-colors"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-okGreen"></span>
+            +7 (812) 409-09-71
+          </a>
+          <a
+            href="#booking"
+            class="px-3.5 sm:px-4 py-2 rounded bg-caliper text-concrete text-xs sm:text-sm font-semibold hover:bg-concrete hover:text-graphite transition-colors"
+          >
+            Запись в бокс
+          </a>
+          <button
+            id="mobile-nav-btn"
+            type="button"
+            aria-label="Открыть навигацию"
+            class="lg:hidden p-2 rounded border border-lineDark text-concrete/80 hover:text-concrete hover:border-concrete/40 transition-colors cursor-pointer"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <nav id="mobile-nav" class="hidden lg:hidden py-3 border-t border-lineDark flex flex-col gap-2 text-sm font-medium">
+        <a href="#inspection" class="mobile-nav-link py-1.5 text-concrete/80 hover:text-caliper">До/После под лампой</a>
+        <a href="#calculator" class="mobile-nav-link py-1.5 text-concrete/80 hover:text-caliper">Смета заезда</a>
+        <a href="#cases" class="mobile-nav-link py-1.5 text-concrete/80 hover:text-caliper">Журнал выданных авто</a>
+        <a href="#booking" class="mobile-nav-link py-1.5 text-concrete/80 hover:text-caliper">Запись в бокс</a>
+        <a href="#map-section" class="mobile-nav-link py-1.5 text-concrete/80 hover:text-caliper">Карта проезда</a>
+        <a href="tel:+78124090971" class="py-1.5 font-mono text-xs text-caliper">+7 (812) 409-09-71</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. EDITORIAL HERO (DARK GRAPHITE #111214)
+    ========================================================== -->
+    <section class="film-grain bg-graphite border-b border-lineDark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Editorial Copy -->
+          <div class="lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <!-- Live Availability Pill -->
+              <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded border border-lineDark bg-graphiteCard mb-6">
+                <span class="w-2 h-2 rounded-full bg-okGreen shrink-0"></span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-concrete/85">
+                  Свободно 2 бокса на этой неделе
+                </span>
+              </div>
+
+              <h1 class="font-sans text-[34px] sm:text-[48px] lg:text-[54px] font-bold leading-[1.06] tracking-[-0.025em] text-concrete mb-6">
+                Защита кузова полиуретаном, полировка и&nbsp;детейлинг без&nbsp;потока и&nbsp;маркетинговой воды.
+              </h1>
+
+              <p class="text-base sm:text-[17px] leading-[1.65] text-concrete/70 max-w-xl mb-8">
+                Закрытая мастерская на&nbsp;наб.&nbsp;Обводного канала, 134, к.&nbsp;71. Замеряем каждый элемент толщиномером Etari до&nbsp;старта, заводим плёнку 200&nbsp;мкм с&nbsp;подворотом без&nbsp;реза по&nbsp;лаку и&nbsp;сдаём машину под&nbsp;инспекционной лампой.
+              </p>
+
+              <!-- Two Clean Action Buttons -->
+              <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-12">
+                <a
+                  href="#calculator"
+                  class="px-6 py-3.5 rounded bg-caliper text-concrete text-sm font-semibold tracking-wide hover:bg-concrete hover:text-graphite transition-colors"
+                >
+                  Рассчитать смету
+                </a>
+                <a
+                  href="#cases"
+                  class="px-6 py-3.5 rounded border border-lineDark text-concrete/90 text-sm font-medium hover:border-concrete/60 hover:bg-graphiteCard transition-colors"
+                >
+                  Журнал выданных авто
+                </a>
+              </div>
+            </div>
+
+            <!-- Concrete Technical Numbers -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 border-t border-lineDark pt-6 gap-6 sm:gap-0 sm:divide-x sm:divide-lineDark">
+              <div class="sm:pr-6">
+                <p class="font-mono text-xs uppercase tracking-wider text-caliper mb-1">
+                  Толщиномер Etari
+                </p>
+                <p class="text-sm text-concrete/75 leading-snug">
+                  Фиксируем карту ЛКП в&nbsp;микронах до&nbsp;полировки и&nbsp;на&nbsp;выдаче
+                </p>
+              </div>
+              <div class="sm:px-6">
+                <p class="font-mono text-xs uppercase tracking-wider text-concrete mb-1">
+                  PPF 200 мкм · Подворот
+                </p>
+                <p class="text-sm text-concrete/75 leading-snug">
+                  LLumar и&nbsp;XPEL с&nbsp;аккуратным арматурным разбором
+                </p>
+              </div>
+              <div class="sm:pl-6">
+                <p class="font-mono text-xs uppercase tracking-wider text-concrete mb-1">
+                  Фотоотчёт в Telegram
+                </p>
+                <p class="text-sm text-concrete/75 leading-snug">
+                  Живые кадры со&nbsp;всех этапов подготовки и&nbsp;сборки
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: High-Res Modern Dark Sports Car -->
+          <div class="lg:col-span-5">
+            <div class="border border-lineDark bg-graphiteCard rounded overflow-hidden">
+              <div class="relative">
+                <img
+                  src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1400&q=85"
+                  alt="Современное тёмное спорткупе после полировки и нанесения керамики в БОКС 09"
+                  class="w-full aspect-[4/5] object-cover object-center photo-35mm"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1000x1250/181A1E/F2F1ED?text=BOX+09+STUDIO';"
+                />
+                <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-graphite/85 to-transparent pointer-events-none"></div>
+
+                <div class="absolute bottom-3.5 left-3.5 right-3.5 bg-graphite/92 border border-lineDark rounded px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-caliper">
+                      Пост 02 · Готов к выдаче
+                    </p>
+                    <p class="font-mono text-xs text-concrete/90 truncate mt-0.5">
+                      Полный PPF 200 мкм + Керамика 9H
+                    </p>
+                  </div>
+                  <span class="font-mono text-[11px] text-concrete/55 shrink-0">CRI 96+</span>
+                </div>
+              </div>
+
+              <div class="px-4 py-3 border-t border-lineDark flex items-center justify-between font-mono text-[11px] text-concrete/55">
+                <span>наб. Обводного канала, 134, к. 71</span>
+                <span>10:00 — 21:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ИНСПЕКЦИЯ ПОД ЛАМПОЙ — BEFORE / AFTER SLIDER (CONCRETE #F2F1ED)
+    ========================================================== -->
+    <section id="inspection" class="bg-concrete text-graphite border-b border-lineLight py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.14em] text-caliper mb-2">
+              01 / Инспекция под лампой
+            </p>
+            <h2 class="font-sans text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.02em] leading-tight text-graphite">
+              До и&nbsp;После под&nbsp;светом 4500K
+            </h2>
+          </div>
+          <p class="text-sm sm:text-[15px] text-graphite/70 max-w-lg leading-relaxed">
+            Потяните ползунок влево или вправо: слева — типичная паутинка и&nbsp;голограммы после потоковых моек, справа — глубина цвета после бережной восстановительной полировки и&nbsp;2&nbsp;слоёв керамики.
+          </p>
+        </div>
+
+        <!-- Draggable Comparison Frame -->
+        <div class="border border-lineLight rounded overflow-hidden bg-graphite shadow-sm">
+          <!-- Technical Top Bar -->
+          <div class="px-4 sm:px-5 py-3 border-b border-lineDark bg-graphite text-concrete/65 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+            <span>ПАНЕЛЬ: КАПОТ / КРЫЛО · ЧЁРНЫЙ МЕТАЛЛИК · SCANGRIP 4500K</span>
+            <span class="text-concrete/85">ТЯНИТЕ ПОЛЗУНОК МЫШЬЮ ИЛИ ПАЛЬЦЕМ</span>
+          </div>
+
+          <!-- Comparison Viewport -->
+          <div
+            id="ba-slider"
+            class="ba-stage w-full aspect-[16/10] sm:aspect-[16/8] max-h-[540px] overflow-hidden bg-graphite"
+            role="slider"
+            aria-label="Сравнение лака до и после полировки"
+            aria-valuemin="5"
+            aria-valuemax="95"
+            aria-valuenow="50"
+            tabindex="0"
+          >
+            <!-- RIGHT LAYER (AFTER: Deep Mirror Ceramic Gloss) -->
+            <img
+              src="https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&w=1400&q=85"
+              alt="Зеркальный глянец кузова после восстановительной полировки и керамики"
+              class="absolute inset-0 w-full h-full object-cover object-center ba-img-after pointer-events-none"
+              draggable="false"
+              onerror="this.onerror=null;this.src='https://placehold.co/1400x750/111214/F2F1ED?text=AFTER+POLISH';"
+            />
+
+            <!-- LEFT LAYER (BEFORE: Clipped, Swirls + Haze) -->
+            <div
+              id="ba-before-layer"
+              class="absolute inset-0 overflow-hidden pointer-events-none"
+              style="clip-path: inset(0 50% 0 0);"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&w=1400&q=85"
+                alt="Замутнённый лак с паутинкой и микроцарапинами до полировки"
+                class="w-full h-full object-cover object-center ba-img-before"
+                draggable="false"
+                onerror="this.onerror=null;this.src='https://placehold.co/1400x750/24262A/F2F1ED?text=BEFORE+POLISH';"
+              />
+              <div class="absolute inset-0 ba-swirls"></div>
+              <div class="absolute inset-0 bg-[#E6E4DD]/[0.08]"></div>
+            </div>
+
+            <!-- Corner Status Badges -->
+            <div class="absolute top-3.5 left-3.5 pointer-events-none">
+              <span class="inline-block font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-graphite/88 border border-lineDark text-concrete/85">
+                ДО · Риска и голограммы
+              </span>
+            </div>
+            <div class="absolute top-3.5 right-3.5 pointer-events-none">
+              <span class="inline-block font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-graphite/88 border border-caliper text-concrete">
+                ПОСЛЕ · Полировка + 2 слоя 9H
+              </span>
+            </div>
+
+            <!-- Vertical Divider Line & Handle -->
+            <div
+              id="ba-divider"
+              class="absolute top-0 bottom-0 w-[2px] bg-caliper pointer-events-none"
+              style="left: 50%;"
+            >
+              <div
+                class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded bg-graphite border border-caliper text-concrete flex items-center justify-center shadow-lg"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 3 12 9 6"></polyline>
+                  <polyline points="15 6 21 12 15 18"></polyline>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technical Callouts Strip -->
+          <div class="grid grid-cols-1 md:grid-cols-3 bg-concreteCard text-graphite border-t border-lineLight divide-y md:divide-y-0 md:divide-x divide-lineLight">
+            <div class="p-4 sm:p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-caliper mb-1">
+                Удаление до 95% риски
+              </p>
+              <p class="text-xs sm:text-sm text-graphite/75 leading-relaxed">
+                Убираем паутинку, матовость и&nbsp;голограммы без&nbsp;заполняющих силиконовых глейзов — честный блеск самого лака.
+              </p>
+            </div>
+            <div class="p-4 sm:p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-graphite mb-1">
+                Толщиномер Etari (мкм)
+              </p>
+              <p class="text-xs sm:text-sm text-graphite/75 leading-relaxed">
+                Средний съём при 2-шаговой полировке — 2–4&nbsp;мкм при&nbsp;заводском запасе 115–135&nbsp;мкм. Все цифры отдаём в&nbsp;карте.
+              </p>
+            </div>
+            <div class="p-4 sm:p-5 flex flex-col justify-between gap-3">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-graphite mb-1">
+                  Быстрый просмотр
+                </p>
+                <p class="font-mono text-xs text-graphite/65">
+                  122 µm (ДО) → 119 µm + 9H (ПОСЛЕ)
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="setBaPercent(18)"
+                  class="font-mono text-[11px] px-2.5 py-1.5 rounded border border-lineLight bg-concrete hover:border-graphite transition-colors cursor-pointer"
+                >
+                  Показать «После»
+                </button>
+                <button
+                  type="button"
+                  onclick="setBaPercent(82)"
+                  class="font-mono text-[11px] px-2.5 py-1.5 rounded border border-lineLight bg-concrete hover:border-graphite transition-colors cursor-pointer"
+                >
+                  Показать «До»
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. СМЕТА ЗАЕЗДА В БОКС — INTERACTIVE WORK-ORDER CALCULATOR
+            (LIGHT CONCRETE #E6E4DD / #F2F1ED)
+    ========================================================== -->
+    <section id="calculator" class="bg-concreteDim text-graphite border-b border-lineLight py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Title -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.14em] text-caliper mb-2">
+              02 / Калькулятор работ · Заказ-наряд
+            </p>
+            <h2 class="font-sans text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.02em] leading-tight text-graphite">
+              Смета заезда в&nbsp;бокс
+            </h2>
+          </div>
+          <p class="text-sm sm:text-[15px] text-graphite/70 max-w-md leading-relaxed">
+            Выберите класс автомобиля и&nbsp;отметьте нужные позиции. Бланк справа сразу пересчитает итоговую стоимость и&nbsp;ориентировочное время в&nbsp;мастерской.
+          </p>
+        </div>
+
+        <!-- Step 1: Vehicle Class Selector -->
+        <div class="mb-8">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-graphite/60">
+              Шаг 1 · Выберите класс автомобиля
+            </p>
+            <span class="font-mono text-[11px] text-graphite/50 hidden sm:inline">
+              Коэффициент учитывает площадь кузова и расход материала
+            </span>
+          </div>
+          <div
+            id="class-selector"
+            class="grid grid-cols-1 sm:grid-cols-3 border border-lineLight rounded overflow-hidden bg-concreteCard"
+          >
+            <!-- Rendered by JS on load -->
+          </div>
+        </div>
+
+        <!-- Step 2: Services List + Sticky Receipt -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left: 8 Clickable Detailing Services -->
+          <div class="lg:col-span-7">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-graphite/60">
+                Шаг 2 · Отметьте необходимые услуги (8 позиций)
+              </p>
+              <button
+                id="clear-calc-btn"
+                type="button"
+                class="font-mono text-[11px] text-graphite/60 hover:text-caliper underline underline-offset-4 cursor-pointer"
+              >
+                Сбросить выбор
+              </button>
+            </div>
+
+            <div
+              id="services-list"
+              class="border border-lineLight rounded overflow-hidden bg-concreteCard divide-y divide-lineLight"
+            >
+              <!-- Rendered by JS on load -->
+            </div>
+
+            <p class="mt-4 font-mono text-[11px] text-graphite/60 leading-relaxed">
+              * Окончательную смету закрепляем в заказ-наряде после осмотра авто под лампой. Стоимость в процессе работы не меняется.
+            </p>
+          </div>
+
+          <!-- Right: Sticky Preliminary Work Order Sheet -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="bg-concreteCard border border-lineLight rounded p-6 sm:p-7 shadow-sm">
+              <!-- Sheet Top Stamp -->
+              <div class="flex items-start justify-between gap-3 pb-4 border-b border-lineLight mb-5">
+                <div>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.15em] text-graphite/50">
+                    ЗАКАЗ-НАРЯД · БОКС 09
+                  </p>
+                  <h3 class="font-sans text-xl font-bold text-graphite mt-1">
+                    ПРЕДВАРИТЕЛЬНАЯ СМЕТА
+                  </h3>
+                </div>
+                <span
+                  id="summary-class-badge"
+                  class="font-mono text-[11px] px-2.5 py-1 rounded bg-graphite text-concrete shrink-0"
+                >
+                  II класс · ×1.15
+                </span>
+              </div>
+
+              <!-- Selected Items List -->
+              <div id="summary-items" class="space-y-3 pb-5 border-b border-lineLight min-h-[104px]">
+                <!-- Rendered by JS on load -->
+              </div>
+
+              <!-- Duration & Box Info -->
+              <div class="py-4 border-b border-lineLight space-y-2.5 text-xs font-mono">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="uppercase tracking-wider text-graphite/55">Выбрано позиций</span>
+                  <span id="summary-count" class="font-semibold text-graphite">0</span>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="uppercase tracking-wider text-graphite/55">Срок в боксе</span>
+                  <span id="summary-duration" class="font-semibold text-graphite">—</span>
+                </div>
+              </div>
+
+              <!-- Live Total Price -->
+              <div class="pt-5 pb-6 flex items-baseline justify-between gap-4">
+                <span class="text-sm font-semibold text-graphite/75">Итого по смете</span>
+                <span
+                  id="summary-total"
+                  class="font-mono text-2xl sm:text-[30px] font-bold tracking-tight text-graphite"
+                >
+                  0 ₽
+                </span>
+              </div>
+
+              <!-- CTA: Scroll & Sync with Booking -->
+              <button
+                id="sync-to-booking-btn"
+                type="button"
+                class="w-full py-3.5 px-5 rounded bg-caliper text-concrete text-sm font-semibold tracking-wide hover:bg-graphite transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                Записаться с этой сметой
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. ЖУРНАЛ ВЫДАННЫХ АВТО — 6 MODERN CARS (DARK GRAPHITE #111214)
+    ========================================================== -->
+    <section id="cases" class="film-grain bg-graphite border-b border-lineDark py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header & Filters -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.14em] text-caliper mb-2">
+              03 / Портфолио мастерской
+            </p>
+            <h2 class="font-sans text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.02em] leading-tight text-concrete">
+              Журнал выданных авто
+            </h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div id="cases-filter-bar" class="flex flex-wrap gap-2" role="tablist" aria-label="Фильтр выданных авто">
+            <!-- Rendered by JS on load -->
+          </div>
+        </div>
+
+        <!-- 6 Modern Cars Grid -->
+        <div id="cases-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered by JS on load -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. ЗАПИСЬ В БОКС — BOOKING PASS «ТАЛОН ЗАЕЗДА №09-418»
+            (LIGHT CONCRETE #F2F1ED)
+    ========================================================== -->
+    <section id="booking" class="bg-concrete text-graphite border-b border-lineLight py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.14em] text-caliper mb-2">
+              04 / Бронирование поста
+            </p>
+            <h2 class="font-sans text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.02em] leading-tight text-graphite">
+              Запись в&nbsp;бокс
+            </h2>
+          </div>
+          <p class="font-mono text-xs text-graphite/60">
+            После отправки сразу сформируется талон заезда с инструкцией по КПП №2
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left Column: Interactive Form / Confirmation Ticket -->
+          <div class="lg:col-span-8">
+            <!-- FORM STATE -->
+            <div id="booking-form-card" class="bg-concreteCard border border-lineLight rounded p-6 sm:p-8 shadow-sm">
+              <form id="booking-form" class="space-y-6">
+                <!-- Synced Estimate Box -->
+                <div class="p-4 sm:p-5 rounded bg-concrete border border-lineLight">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-graphite/60">
+                      Привязанная смета из калькулятора
+                    </span>
+                    <div class="flex items-center gap-3 font-mono text-[11px]">
+                      <a href="#calculator" class="text-caliper hover:underline">Изменить</a>
+                      <button
+                        id="booking-clear-estimate-btn"
+                        type="button"
+                        class="text-graphite/55 hover:text-graphite cursor-pointer"
+                      >
+                        Очистить
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="booking-synced-list" class="text-sm text-graphite leading-relaxed">
+                    Осмотр под лампой и подбор комплекса на месте
+                  </div>
+
+                  <div
+                    id="booking-synced-footer"
+                    class="mt-3 pt-3 border-t border-lineLight flex flex-wrap items-center justify-between gap-2 font-mono text-xs"
+                  >
+                    <span id="booking-synced-meta" class="text-graphite/60">Класс: II класс</span>
+                    <span id="booking-synced-total" class="text-base font-bold text-caliper">0 ₽</span>
+                  </div>
+                </div>
+
+                <!-- Clickable Date / Slot Chips -->
+                <div>
+                  <label class="block font-mono text-[11px] uppercase tracking-[0.14em] text-graphite/65 mb-2.5">
+                    Ближайшие свободные слоты на приёмку
+                  </label>
+                  <div id="slot-chips" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <!-- Rendered by JS on load -->
+                  </div>
+                </div>
+
+                <!-- Inputs -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="sm:col-span-2">
+                    <label for="input-car" class="block font-mono text-[11px] uppercase tracking-wider text-graphite/65 mb-1.5">
+                      Марка и модель автомобиля *
+                    </label>
+                    <input
+                      id="input-car"
+                      type="text"
+                      required
+                      placeholder="Например, BMW M5 Competition 2024, чёрный"
+                      class="w-full px-3.5 py-3 rounded bg-concrete border border-lineLight text-sm text-graphite placeholder:text-graphite/40 focus:outline-none focus:border-caliper transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="input-name" class="block font-mono text-[11px] uppercase tracking-wider text-graphite/65 mb-1.5">
+                      Ваше имя *
+                    </label>
+                    <input
+                      id="input-name"
+                      type="text"
+                      required
+                      placeholder="Алексей"
+                      class="w-full px-3.5 py-3 rounded bg-concrete border border-lineLight text-sm text-graphite placeholder:text-graphite/40 focus:outline-none focus:border-caliper transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="input-contact" class="block font-mono text-[11px] uppercase tracking-wider text-graphite/65 mb-1.5">
+                      Телефон или Telegram *
+                    </label>
+                    <input
+                      id="input-contact"
+                      type="text"
+                      required
+                      placeholder="+7 (921) ... или @username"
+                      class="w-full px-3.5 py-3 rounded bg-concrete border border-lineLight text-sm text-graphite placeholder:text-graphite/40 focus:outline-none focus:border-caliper transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <!-- Submit Row -->
+                <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <button
+                    type="submit"
+                    class="px-7 py-3.5 rounded bg-caliper text-concrete text-sm font-semibold tracking-wide hover:bg-graphite transition-colors cursor-pointer"
+                  >
+                    Получить талон заезда
+                  </button>
+                  <span class="font-mono text-[11px] text-graphite/55 leading-snug">
+                    Мастер подтвердит пропуск на КПП №2<br class="hidden sm:inline" />
+                    в течение 15–20 минут (10:00–21:00)
+                  </span>
+                </div>
+              </form>
+            </div>
+
+            <!-- CONFIRMED TICKET STATE: «ТАЛОН ЗАЕЗДА №09-418» -->
+            <div id="booking-ticket-card" class="hidden fade-in-up">
+              <div class="ticket-stub bg-concreteCard border-2 border-graphite rounded overflow-hidden shadow-md">
+                <!-- Ticket Dark Top Banner -->
+                <div class="bg-graphite text-concrete px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-caliper font-semibold">
+                      Предварительный пропуск в мастерскую
+                    </p>
+                    <h3 class="font-sans text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">
+                      ТАЛОН ЗАЕЗДА №09-418
+                    </h3>
+                  </div>
+                  <span class="font-mono text-xs px-2.5 py-1 rounded border border-lineDark bg-graphiteCard text-okGreen">
+                    СТАТУС: ЗАБРОНИРОВАНО
+                  </span>
+                </div>
+
+                <!-- Ticket Body -->
+                <div class="p-6 sm:p-8 space-y-6">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-5 border-b border-dashed border-graphite/30 font-mono text-xs">
+                    <div>
+                      <span class="block text-graphite/50 uppercase mb-1">Дата и время приёмки</span>
+                      <span id="ticket-slot" class="text-sm font-bold text-graphite">—</span>
+                    </div>
+                    <div>
+                      <span class="block text-graphite/50 uppercase mb-1">Автомобиль</span>
+                      <span id="ticket-car" class="text-sm font-bold text-graphite">—</span>
+                    </div>
+                    <div>
+                      <span class="block text-graphite/50 uppercase mb-1">Владелец и связь</span>
+                      <span id="ticket-owner" class="text-sm text-graphite">—</span>
+                    </div>
+                    <div>
+                      <span class="block text-graphite/50 uppercase mb-1">Предварительная смета</span>
+                      <span id="ticket-sum" class="text-sm font-bold text-caliper">—</span>
+                    </div>
+                  </div>
+
+                  <div class="pb-5 border-b border-dashed border-graphite/30">
+                    <span class="block font-mono text-[11px] uppercase tracking-wider text-graphite/55 mb-1.5">
+                      Запланированные работы
+                    </span>
+                    <p id="ticket-services" class="text-sm text-graphite leading-relaxed">—</p>
+                  </div>
+
+                  <!-- Entrance Instructions Box -->
+                  <div class="p-4 rounded bg-concrete border border-lineLight flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <p class="font-mono text-[11px] uppercase tracking-wider text-caliper font-semibold mb-1">
+                        Инструкция по въезду
+                      </p>
+                      <p class="text-sm text-graphite font-medium leading-snug">
+                        Въезд через КПП №2 с наб. Обводного канала, д. 134 → прямо 80 м и налево к корпусу 71 (Ворота №4).
+                      </p>
+                    </div>
+                    <!-- Stylized Barcode Stub -->
+                    <div class="shrink-0 flex flex-col items-end">
+                      <div class="ticket-barcode w-32 h-9 opacity-85" aria-hidden="true"></div>
+                      <span class="font-mono text-[10px] tracking-[0.2em] text-graphite/60 mt-1">09-418-SPB</span>
+                    </div>
+                  </div>
+
+                  <!-- Ticket Actions -->
+                  <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div class="flex flex-wrap gap-2.5">
+                      <button
+                        id="copy-ticket-btn"
+                        type="button"
+                        class="px-4 py-2.5 rounded border border-graphite text-xs font-mono uppercase tracking-wider text-graphite hover:bg-graphite hover:text-concrete transition-colors cursor-pointer"
+                      >
+                        Скопировать талон
+                      </button>
+                      <button
+                        id="new-booking-btn"
+                        type="button"
+                        class="px-4 py-2.5 rounded bg-graphite text-concrete text-xs font-mono uppercase tracking-wider hover:bg-caliper transition-colors cursor-pointer"
+                      >
+                        Изменить запись
+                      </button>
+                    </div>
+                    <a href="#map-section" class="font-mono text-xs text-caliper hover:underline">
+                      Смотреть схему КПП №2 ↓
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Studio Technical Info -->
+          <div class="lg:col-span-4 space-y-5">
+            <div class="bg-concreteCard border border-lineLight rounded p-6">
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-caliper mb-4">
+                Прямая связь с мастером
+              </p>
+              <div class="divide-y divide-lineLight text-sm">
+                <div class="pb-3.5 flex items-start justify-between gap-3">
+                  <span class="font-mono text-xs uppercase text-graphite/50 pt-0.5">Адрес</span>
+                  <span class="text-right font-medium text-graphite leading-snug">
+                    Санкт-Петербург,<br />наб. Обводного канала,<br />д. 134, к. 71
+                  </span>
+                </div>
+                <div class="py-3.5 flex items-center justify-between gap-3">
+                  <span class="font-mono text-xs uppercase text-graphite/50">Режим</span>
+                  <span class="font-mono text-graphite">10:00 — 21:00</span>
+                </div>
+                <div class="py-3.5 flex items-center justify-between gap-3">
+                  <span class="font-mono text-xs uppercase text-graphite/50">Телефон</span>
+                  <a href="tel:+78124090971" class="font-mono font-semibold text-graphite hover:text-caliper transition-colors">
+                    +7 (812) 409-09-71
+                  </a>
+                </div>
+                <div class="pt-3.5 flex items-center justify-between gap-3">
+                  <span class="font-mono text-xs uppercase text-graphite/50">Заезд</span>
+                  <span class="font-mono text-graphite">КПП №2 · Ворота №4</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-concreteDim/75 border border-lineLight rounded p-5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-graphite/65 mb-2">
+                Низкий клиренс и охрана
+              </p>
+              <p class="text-xs sm:text-[13px] text-graphite/75 leading-relaxed">
+                За&nbsp;5&nbsp;минут до&nbsp;подъезда к&nbsp;КПП&nbsp;№2 позвоните — откроем шлагбаум по&nbsp;госномеру. Въезд ровный без&nbsp;резких перепадов, спорткары проходят без&nbsp;подкладок. Территория под&nbsp;круглосуточной охраной и&nbsp;видеонаблюдением.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. КАРТА ПРОЕЗДА — INTERACTIVE YANDEX MAPS WIDGET (DARK FRAME)
+    ========================================================== -->
+    <section id="map-section" class="film-grain bg-graphite border-b border-lineDark py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.14em] text-caliper mb-2">
+              05 / Навигация и заезд на территорию
+            </p>
+            <h2 class="font-sans text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.02em] leading-tight text-concrete">
+              Карта проезда
+            </h2>
+          </div>
+          <p class="font-mono text-xs text-concrete/60">
+            Перетаскивайте карту мышью или пальцем · Переключайте маршрут и слои
+          </p>
+        </div>
+
+        <!-- Yandex Maps Container -->
+        <div class="border border-lineDark rounded overflow-hidden shadow-2xl">
+          <div
+            id="ymap-canvas"
+            class="ymap-canvas relative w-full h-[500px] sm:h-[550px] overflow-hidden"
+            role="application"
+            aria-label="Интерактивная карта проезда к БОКС 09 в стиле Яндекс Карт"
+          >
+            <!-- Vector Map Canvas -->
+            <svg
+              id="ymap-svg"
+              viewBox="0 0 1120 620"
+              preserveAspectRatio="xMidYMid slice"
+              class="w-full h-full block"
+            >
+              <defs>
+                <filter id="ymPinShadow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#111214" flood-opacity="0.28" />
+                </filter>
+                <filter id="ymCardShadow" x="-20%" y="-20%" width="140%" height="160%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.18" />
+                </filter>
+                <marker id="ymRouteArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#FFFFFF" />
+                </marker>
+              </defs>
+
+              <!-- Transformed Group (Pan + Zoom) -->
+              <g id="ymap-viewport" transform="translate(0, 0) scale(1)">
+                <!-- 1. Base Map Land (#F4F3EE) -->
+                <rect class="ym-land" x="-420" y="-320" width="1960" height="1260" fill="#F4F3EE" />
+
+                <!-- 2. Parks & Squares (#E2E5E9 / #DDE7D5) -->
+                <g class="ym-park" fill="#DCE6D7" stroke="#CFDDC8" stroke-width="1">
+                  <rect x="42" y="305" width="140" height="168" rx="6" />
+                  <rect x="768" y="-36" width="192" height="142" rx="6" />
+                  <rect x="260" y="96" width="175" height="24" rx="4" />
+                  <rect x="774" y="256" width="172" height="32" rx="4" />
+                  <rect x="260" y="494" width="156" height="84" rx="6" />
+                </g>
+
+                <!-- 3. Obvodny Canal Water Strip (#B8DCFA) -->
+                <path
+                  class="ym-water"
+                  d="M -320 156 Q 220 152 570 160 T 1440 164 L 1440 218 Q 920 222 570 214 T -320 210 Z"
+                  fill="#B8DCFA"
+                />
+                <path
+                  class="ym-water-edge"
+                  d="M -320 156 Q 220 152 570 160 T 1440 164 M -320 210 Q 220 206 570 214 T 1440 218"
+                  fill="none"
+                  stroke="#95C5EE"
+                  stroke-width="1.5"
+                />
+
+                <!-- 4. Secondary White Roads -->
+                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <g class="ym-road-case" stroke="#DCD9D0" stroke-width="17">
+                    <!-- ул. Розенштейна -->
+                    <path d="M 220 242 L 220 680" />
+                    <!-- ул. Шкапина -->
+                    <path d="M 346 242 L 346 680" />
+                    <!-- Внутренний проезд д. 134 (КПП №2 -> к. 71) -->
+                    <path d="M 530 242 L 530 448 L 710 448" />
+                    <path d="M 346 356 L 530 356" />
+                    <path d="M 530 322 L 668 322 L 668 448" />
+                    <path d="M 220 480 L 800 480" />
+                    <path d="M 800 242 L 800 660" />
+                    <path d="M 220 -120 L 220 135" />
+                    <path d="M 472 -120 L 472 135" />
+                  </g>
+                  <g class="ym-road-fill" stroke="#FFFFFF" stroke-width="14">
+                    <path d="M 220 242 L 220 680" />
+                    <path d="M 346 242 L 346 680" />
+                    <path d="M 530 242 L 530 448 L 710 448" />
+                    <path d="M 346 356 L 530 356" />
+                    <path d="M 530 322 L 668 322 L 668 448" />
+                    <path d="M 220 480 L 800 480" />
+                    <path d="M 800 242 L 800 660" />
+                    <path d="M 220 -120 L 220 135" />
+                    <path d="M 472 -120 L 472 135" />
+                  </g>
+                </g>
+
+                <!-- 5. Major Yellow Road Arteries -->
+                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <g class="ym-artery-case" stroke="#DFBD5B" stroke-width="27">
+                    <!-- Северная наб. Обводного канала -->
+                    <path d="M -320 136 Q 220 132 570 140 T 1440 144" />
+                    <!-- Южная наб. Обводного канала -->
+                    <path d="M -320 232 Q 220 228 570 236 T 1440 240" />
+                    <!-- Лермонтовский пр. -->
+                    <path d="M 734 -140 L 734 690" />
+                    <!-- Московский пр. -->
+                    <path d="M 1004 -140 L 1004 690" />
+                  </g>
+                  <g class="ym-artery-fill" stroke="#FFE280" stroke-width="23">
+                    <path d="M -320 136 Q 220 132 570 140 T 1440 144" />
+                    <path d="M -320 232 Q 220 228 570 236 T 1440 240" />
+                    <path d="M 734 -140 L 734 690" />
+                    <path d="M 1004 -140 L 1004 690" />
+                  </g>
+                </g>
+
+                <!-- 6. Bridges over Obvodny Canal -->
+                <g class="ym-bridge" fill="#F8E7A2" stroke="#D8B64F" stroke-width="1.5">
+                  <rect x="208" y="148" width="24" height="72" rx="2" />
+                  <rect x="719" y="152" width="30" height="72" rx="2" />
+                  <rect x="989" y="154" width="30" height="74" rx="2" />
+                </g>
+
+                <!-- 7. Clean 2.5D Extruded Building Footprints -->
+                <g>
+                  <!-- North Embankment Blocks -->
+                  <rect class="ym-bldg-shadow" x="88" y="40" width="108" height="74" rx="3" fill="#D5D2C9" />
+                  <rect class="ym-bldg-wall" x="84" y="39" width="108" height="72" rx="3" fill="#D4D1C8" />
+                  <rect class="ym-bldg-roof" x="84" y="33" width="108" height="72" rx="3" fill="#E6E4DD" stroke="#D1CEC4" stroke-width="1" />
+                  <text class="ym-txt-house" x="138" y="73" text-anchor="middle" font-size="11" font-weight="600" fill="#6F6C64">115</text>
+
+                  <rect class="ym-bldg-shadow" x="256" y="24" width="186" height="62" rx="3" fill="#D5D2C9" />
+                  <rect class="ym-bldg-wall" x="252" y="23" width="186" height="60" rx="3" fill="#D4D1C8" />
+                  <rect class="ym-bldg-roof" x="252" y="17" width="186" height="60" rx="3" fill="#E6E4DD" stroke="#D1CEC4" stroke-width="1" />
+                  <text class="ym-txt-house" x="345" y="51" text-anchor="middle" font-size="11" font-weight="600" fill="#6F6C64">117</text>
+
+                  <rect class="ym-bldg-shadow" x="506" y="30" width="192" height="82" rx="3" fill="#D5D2C9" />
+                  <rect class="ym-bldg-wall" x="502" y="29" width="192" height="80" rx="3" fill="#D4D1C8" />
+                  <rect class="ym-bldg-roof" x="502" y="23" width="192" height="80" rx="3" fill="#E6E4DD" stroke="#D1CEC4" stroke-width="1" />
+                  <text class="ym-txt-house" x="598" y="67" text-anchor="middle" font-size="11" font-weight="600" fill="#6F6C64">119</text>
+
+                  <!-- House 138 -->
+                  <rect class="ym-bldg-shadow" x="244" y="264" width="84" height="72" rx="3" fill="#D5D2C9" />
+                  <rect class="ym-bldg-wall" x="240" y="263" width="84" height="70" rx="3" fill="#D4D1C8" />
+                  <rect class="ym-bldg-roof" x="240" y="257" width="84" height="70" rx="3" fill="#E6E4DD" stroke="#D1CEC4" stroke-width="1" />
+                  <text class="ym-txt-house" x="282" y="296" text-anchor="middle" font-size="12" font-weight="700" fill="#68645B">138</text>
+
+                  <!-- House 136 -->
+                  <rect class="ym-bldg-shadow" x="372" y="264" width="136" height="74" rx="3" fill="#D5D2C9" />
+                  <rect class="ym-bldg-wall" x="368" y="263" width="136" height="72" rx="3" fill="#D4D1C8" />
+                  <rect class="ym-bldg-roof" x="368" y="257" width="136" height="72" rx="3" fill="#E6E4DD" stroke="#D1CEC4" stroke-width="1" />
+                  <text class="ym-txt-house" x="436" y="297" text-anchor="middle" font-size="12" font-weight="700" fill="#68645B">136</text>
+
+                  <!-- House 134 -->
+                  <rect class="ym-bldg-shadow" x="556" y="264" width="148" height="46" rx="3" fill="#D5D2C9" />
+                  <rect class="ym-bldg-wall" x="552" y="263" width="148" height="44" rx="3" fill="#D4D1C8" />
+                  <rect class="ym-bldg-roof" x="552" y="257" width="148" height="44" rx="3" fill="#E6E4DD" stroke="#D1CEC4" stroke-width="1" />
+                  <text class="ym-txt-house" x="626" y="283" text-anchor="middle" font-size="12" font-weight="700" fill="#68645B">134</text>
+
+                  <!-- Courtyard Building к. 40 -->
+                  <rect class="ym-bldg-shadow" x="374" y="378" width="132" height="80" rx="3" fill="#D5D2C9" />
+                  <rect class="ym-bldg-wall" x="370" y="377" width="132" height="78" rx="3" fill="#D4D1C8" />
+                  <rect class="ym-bldg-roof" x="370" y="371" width="132" height="78" rx="3" fill="#E6E4DD" stroke="#D1CEC4" stroke-width="1" />
+                  <text class="ym-txt-house" x="436" y="414" text-anchor="middle" font-size="11.5" font-weight="700" fill="#68645B">к. 40</text>
+
+                  <!-- TARGET STUDIO BUILDING: к. 71 (БОКС 09) -->
+                  <rect class="ym-bldg-shadow" x="558" y="344" width="96" height="86" rx="3" fill="#C9BEB4" />
+                  <rect class="ym-bldg-wall" x="554" y="343" width="96" height="84" rx="3" fill="#D6C4B8" />
+                  <rect class="ym-bldg-target" x="554" y="336" width="96" height="84" rx="3" fill="#F2E5DC" stroke="#C94A22" stroke-width="1.6" />
+                  <text class="ym-txt-house" x="602" y="382" text-anchor="middle" font-size="12.5" font-weight="800" fill="#8C3317">к. 71</text>
+
+                  <!-- Adjacent Blocks -->
+                  <rect class="ym-bldg-shadow" x="826" y="308" width="144" height="88" rx="3" fill="#D5D2C9" />
+                  <rect class="ym-bldg-wall" x="822" y="307" width="144" height="86" rx="3" fill="#D4D1C8" />
+                  <rect class="ym-bldg-roof" x="822" y="301" width="144" height="86" rx="3" fill="#E6E4DD" stroke="#D1CEC4" stroke-width="1" />
+                  <text class="ym-txt-house" x="894" y="348" text-anchor="middle" font-size="11.5" font-weight="600" fill="#68645B">132</text>
+
+                  <rect class="ym-bldg-shadow" x="550" y="504" width="154" height="72" rx="3" fill="#D5D2C9" />
+                  <rect class="ym-bldg-wall" x="546" y="503" width="154" height="70" rx="3" fill="#D4D1C8" />
+                  <rect class="ym-bldg-roof" x="546" y="497" width="154" height="70" rx="3" fill="#E6E4DD" stroke="#D1CEC4" stroke-width="1" />
+                  <text class="ym-txt-house" x="623" y="536" text-anchor="middle" font-size="11.5" font-weight="600" fill="#68645B">к. 82</text>
+                </g>
+
+                <!-- 8. Road, Canal & Bridge Typography -->
+                <g font-family="Manrope, system-ui, sans-serif">
+                  <text class="ym-txt-water" x="455" y="191" font-size="12" font-style="italic" font-weight="600" fill="#4378A5" letter-spacing="1.2">
+                    Обводный канал
+                  </text>
+                  <text class="ym-txt-water" x="860" y="194" font-size="11" font-style="italic" font-weight="600" fill="#4378A5" letter-spacing="1">
+                    Обводный канал
+                  </text>
+
+                  <text class="ym-txt-street" x="355" y="140" font-size="11" font-weight="600" fill="#4B463B">
+                    наб. Обводного канала
+                  </text>
+                  <text class="ym-txt-street" x="356" y="236" font-size="11.5" font-weight="700" fill="#3A362D">
+                    наб. Обводного канала
+                  </text>
+                  <text class="ym-txt-street" x="786" y="240" font-size="11" font-weight="600" fill="#4B463B">
+                    наб. Обводного канала
+                  </text>
+                  <text class="ym-txt-street" x="738" y="92" transform="rotate(-90 738 92)" font-size="11.5" font-weight="700" fill="#3A362D">
+                    Лермонтовский пр.
+                  </text>
+                  <text class="ym-txt-street" x="1008" y="395" transform="rotate(-90 1008 395)" font-size="11" font-weight="700" fill="#3A362D">
+                    Московский пр.
+                  </text>
+                  <text class="ym-txt-street" x="224" y="430" transform="rotate(-90 224 430)" font-size="10.5" font-weight="600" fill="#635F56">
+                    ул. Розенштейна
+                  </text>
+                  <text class="ym-txt-street" x="350" y="428" transform="rotate(-90 350 428)" font-size="10.5" font-weight="600" fill="#635F56">
+                    ул. Шкапина
+                  </text>
+
+                  <text class="ym-txt-street" x="220" y="182" text-anchor="middle" font-size="9.5" font-weight="600" fill="#5A5342">
+                    Краснооктябрьский мост
+                  </text>
+                  <text class="ym-txt-street" x="734" y="188" text-anchor="middle" font-size="9.5" font-weight="600" fill="#5A5342">
+                    Балтийский мост
+                  </text>
+                  <text class="ym-txt-street" x="1004" y="191" text-anchor="middle" font-size="9.5" font-weight="600" fill="#5A5342">
+                    Ново-Московский мост
+                  </text>
+                </g>
+
+                <!-- 9A. BLUE CAR ROUTE (На авто через КПП №2) -->
+                <g id="ym-route-car" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M 885 237 L 530 235 L 530 322 L 668 322 L 668 404 L 646 404"
+                    stroke="#FFFFFF"
+                    stroke-width="10"
+                  />
+                  <path
+                    d="M 885 237 L 530 235 L 530 322 L 668 322 L 668 404 L 646 404"
+                    stroke="#2A7BF6"
+                    stroke-width="6"
+                  />
+                  <path d="M 755 236 L 685 236" stroke="#2A7BF6" stroke-width="2" marker-end="url(#ymRouteArrow)" />
+                  <path d="M 530 258 L 530 290" stroke="#2A7BF6" stroke-width="2" marker-end="url(#ymRouteArrow)" />
+                  <path d="M 570 322 L 620 322" stroke="#2A7BF6" stroke-width="2" marker-end="url(#ymRouteArrow)" />
+                  <path d="M 668 348 L 668 380" stroke="#2A7BF6" stroke-width="2" marker-end="url(#ymRouteArrow)" />
+                </g>
+
+                <!-- 9B. BLUE PEDESTRIAN DOTTED ROUTE (От м. Балтийская, 8 мин пешком) -->
+                <g id="ym-route-walk" class="hidden" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M 220 510 L 220 480 L 530 480 L 530 448 L 668 448 L 668 404 L 646 404"
+                    stroke="#FFFFFF"
+                    stroke-width="9"
+                    stroke-dasharray="1 13"
+                  />
+                  <path
+                    d="M 220 510 L 220 480 L 530 480 L 530 448 L 668 448 L 668 404 L 646 404"
+                    stroke="#2A7BF6"
+                    stroke-width="5.5"
+                    stroke-dasharray="1 13"
+                  />
+                </g>
+
+                <!-- 10. KPP №2 Waypoint Badge -->
+                <g id="ym-kpp-badge" filter="url(#ymCardShadow)">
+                  <circle cx="530" cy="235" r="7" fill="#2A7BF6" stroke="#FFFFFF" stroke-width="2.5" />
+                  <rect x="442" y="206" width="78" height="22" rx="6" fill="#FFFFFF" />
+                  <text x="481" y="221" text-anchor="middle" fill="#111214" font-size="10.5" font-weight="700" font-family="Manrope, sans-serif">
+                    КПП №2
+                  </text>
+                </g>
+
+                <!-- 11. Metro Badges: М Балтийская (Red Line 1) & М Фрунзенская (Blue Line 2) -->
+                <g filter="url(#ymCardShadow)">
+                  <g class="cursor-pointer" onclick="setYmapMode('walk')">
+                    <rect x="132" y="502" width="168" height="30" rx="15" fill="#FFFFFF" />
+                    <circle cx="148" cy="517" r="9.5" fill="#D6083B" />
+                    <text x="148" y="521" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" font-family="Manrope, sans-serif">М</text>
+                    <text x="164" y="521" fill="#111214" font-size="11.5" font-weight="700" font-family="Manrope, sans-serif">Балтийская</text>
+                    <text x="244" y="521" fill="#6E7278" font-size="10.5" font-weight="600" font-family="Manrope, sans-serif">8 мин</text>
+                  </g>
+
+                  <g>
+                    <rect x="892" y="502" width="180" height="30" rx="15" fill="#FFFFFF" />
+                    <circle cx="908" cy="517" r="9.5" fill="#0078BE" />
+                    <text x="908" y="521" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800" font-family="Manrope, sans-serif">М</text>
+                    <text x="924" y="521" fill="#111214" font-size="11.5" font-weight="700" font-family="Manrope, sans-serif">Фрунзенская</text>
+                    <text x="1010" y="521" fill="#6E7278" font-size="10.5" font-weight="600" font-family="Manrope, sans-serif">12 мин</text>
+                  </g>
+                </g>
+
+                <!-- 12. Signature Red Yandex Pin + Label ("БОКС 09 · ★ 5,0") -->
+                <g class="cursor-pointer" onclick="centerYmap()">
+                  <circle class="ym-pin-ring" cx="646" cy="404" r="10" fill="#F43F30" />
+                  <ellipse cx="646" cy="405" rx="9" ry="3.5" fill="#111214" fill-opacity="0.24" />
+                  <g filter="url(#ymPinShadow)">
+                    <path
+                      d="M 646 404 C 646 404 629 384.5 629 372 C 629 362.6 636.6 355 646 355 C 655.4 355 663 362.6 663 372 C 663 384.5 646 404 646 404 Z"
+                      fill="#F43F30"
+                      stroke="#FFFFFF"
+                      stroke-width="2"
+                    />
+                    <circle cx="646" cy="372" r="6" fill="#FFFFFF" />
+                  </g>
+
+                  <g filter="url(#ymCardShadow)">
+                    <rect x="672" y="352" width="166" height="40" rx="10" fill="#FFFFFF" />
+                    <text x="684" y="370" fill="#111214" font-size="12.5" font-weight="800" font-family="Manrope, sans-serif">
+                      БОКС 09 ·
+                    </text>
+                    <text x="748" y="370" fill="#F59E0B" font-size="12" font-weight="700" font-family="Manrope, sans-serif">★</text>
+                    <text x="760" y="370" fill="#111214" font-size="12" font-weight="800" font-family="Manrope, sans-serif">5,0</text>
+                    <text x="684" y="384" fill="#6E7278" font-size="10.5" font-weight="500" font-family="Manrope, sans-serif">
+                      Детейлинг · к. 71 · Ворота 4
+                    </text>
+                  </g>
+                </g>
+              </g>
+            </svg>
+
+            <!-- OVERLAY 1: Floating Yandex Place Card (Top-Left) -->
+            <div class="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 w-[calc(100%-24px)] max-w-[300px] bg-white/96 backdrop-blur-sm text-[#111214] rounded-xl shadow-[0_6px_24px_rgba(15,23,42,0.18)] border border-black/5 p-3.5 sm:p-4">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-sans font-extrabold text-[15px] tracking-tight">БОКС 09</span>
+                    <span class="inline-flex items-center gap-0.5 text-xs font-bold bg-[#FFF4CC] px-1.5 py-0.5 rounded-md">
+                      <span class="text-[#F59E0B]">★</span> 5,0
+                    </span>
+                  </div>
+                  <p class="text-[11px] text-[#6E7278] mt-0.5">Детейлинг-мастерская · 94 оценки</p>
+                </div>
+                <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-[#1E8E3E] bg-[#E6F4EA] px-2 py-0.5 rounded-full shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#1E8E3E]"></span>
+                  Открыто
+                </span>
+              </div>
+
+              <div class="mt-2.5 pt-2.5 border-t border-black/8 space-y-1 text-xs">
+                <p class="font-semibold text-[#111214] leading-snug">
+                  наб. Обводного канала, 134, к. 71
+                </p>
+                <p class="text-[11px] text-[#6E7278]">Ежедневно 10:00–21:00</p>
+                <div class="pt-1 flex items-center justify-between text-[11px]">
+                  <span id="ym-route-label" class="text-[#4B5563] font-medium">Заезд через КПП №2</span>
+                  <span id="ym-route-eta" class="font-bold text-[#2A7BF6]">3 мин · 420 м</span>
+                </div>
+              </div>
+
+              <div class="mt-3 flex items-center gap-1.5">
+                <button
+                  id="ymap-copy-address-btn"
+                  type="button"
+                  class="flex-1 py-2 px-2.5 rounded-lg bg-[#FFCC00] hover:bg-[#F3C000] text-[#111214] text-[11px] font-bold transition-colors cursor-pointer"
+                >
+                  Скопировать адрес
+                </button>
+                <a
+                  href="https://yandex.ru/maps/?text=Санкт-Петербург,+наб.+Обводного+канала,+134,+к.+71"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="py-2 px-2.5 rounded-lg bg-[#F2F1ED] hover:bg-[#E6E4DD] text-[#111214] text-[11px] font-semibold transition-colors shrink-0"
+                >
+                  Навигатор
+                </a>
+              </div>
+            </div>
+
+            <!-- OVERLAY 2: Route Mode & Layer Controls (Top-Right on Desktop) -->
+            <div class="hidden sm:flex flex-col items-end gap-2 absolute top-4 right-4 z-10">
+              <!-- Route Mode Toggle -->
+              <div class="inline-flex bg-white/96 backdrop-blur-sm rounded-xl shadow-[0_4px_16px_rgba(15,23,42,0.16)] border border-black/5 p-1 text-xs font-semibold">
+                <button
+                  type="button"
+                  data-ym-mode="car"
+                  onclick="setYmapMode('car')"
+                  class="ym-mode-btn px-3 py-1.5 rounded-lg bg-[#2A7BF6] text-white transition-colors cursor-pointer"
+                >
+                  На авто (КПП №2)
+                </button>
+                <button
+                  type="button"
+                  data-ym-mode="walk"
+                  onclick="setYmapMode('walk')"
+                  class="ym-mode-btn px-3 py-1.5 rounded-lg text-[#4B5563] hover:text-[#111214] transition-colors cursor-pointer"
+                >
+                  От м. Балтийская (8 мин пешком)
+                </button>
+              </div>
+
+              <!-- Layer Toggle -->
+              <div class="inline-flex bg-white/96 backdrop-blur-sm rounded-xl shadow-[0_4px_16px_rgba(15,23,42,0.16)] border border-black/5 p-1 text-[11px] font-semibold">
+                <button
+                  type="button"
+                  data-ym-layer="scheme"
+                  onclick="setYmapLayer('scheme')"
+                  class="ym-layer-btn px-3 py-1 rounded-lg bg-[#111214] text-white transition-colors cursor-pointer"
+                >
+                  Схема
+                </button>
+                <button
+                  type="button"
+                  data-ym-layer="hybrid"
+                  onclick="setYmapLayer('hybrid')"
+                  class="ym-layer-btn px-3 py-1 rounded-lg text-[#4B5563] hover:text-[#111214] transition-colors cursor-pointer"
+                >
+                  Гибрид
+                </button>
+              </div>
+            </div>
+
+            <!-- OVERLAY 3: Zoom (+ / −) & Recenter Controls (Right Center) -->
+            <div class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-10 flex flex-col gap-2">
+              <div class="flex flex-col bg-white/96 backdrop-blur-sm rounded-xl shadow-[0_4px_16px_rgba(15,23,42,0.16)] border border-black/5 overflow-hidden text-[#111214]">
+                <button
+                  id="ymap-zoom-in"
+                  type="button"
+                  aria-label="Приблизить карту"
+                  class="w-10 h-10 flex items-center justify-center text-lg font-bold hover:bg-[#F2F1ED] border-b border-black/8 transition-colors cursor-pointer"
+                >
+                  +
+                </button>
+                <button
+                  id="ymap-zoom-out"
+                  type="button"
+                  aria-label="Отдалить карту"
+                  class="w-10 h-10 flex items-center justify-center text-lg font-bold hover:bg-[#F2F1ED] transition-colors cursor-pointer"
+                >
+                  −
+                </button>
+              </div>
+
+              <button
+                id="ymap-recenter"
+                type="button"
+                aria-label="Центрировать на БОКС 09"
+                title="Центрировать на БОКС 09"
+                class="w-10 h-10 rounded-xl bg-white/96 backdrop-blur-sm shadow-[0_4px_16px_rgba(15,23,42,0.16)] border border-black/5 flex items-center justify-center text-[#111214] hover:bg-[#F2F1ED] transition-colors cursor-pointer"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                </svg>
+              </button>
+            </div>
+
+            <!-- OVERLAY 4: Scale Bar & Attribution (Bottom-Right) -->
+            <div class="hidden md:flex items-center gap-3 absolute bottom-4 right-4 z-10 bg-white/92 backdrop-blur-sm text-[#374151] rounded-lg px-3 py-1.5 shadow-sm border border-black/5 text-[11px]">
+              <div class="flex items-center gap-1.5">
+                <span id="ym-scale-label" class="font-semibold text-[#111214]">100 м</span>
+                <span id="ym-scale-bar" class="inline-block h-[6px] w-[58px] border-x-[1.5px] border-b-[1.5px] border-[#111214]"></span>
+              </div>
+              <span class="text-black/20">|</span>
+              <span class="text-[#6E7278]">Яндекс Карты · Схема проезда</span>
+            </div>
+          </div>
+
+          <!-- Mobile Controls Strip (Below Map on Small Screens) -->
+          <div class="sm:hidden bg-graphiteCard border-t border-lineDark p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex rounded border border-lineDark overflow-hidden text-[11px] font-mono">
+              <button
+                type="button"
+                data-ym-mode="car"
+                onclick="setYmapMode('car')"
+                class="ym-mode-btn px-2.5 py-1.5 bg-[#2A7BF6] text-white cursor-pointer"
+              >
+                Авто (КПП №2)
+              </button>
+              <button
+                type="button"
+                data-ym-mode="walk"
+                onclick="setYmapMode('walk')"
+                class="ym-mode-btn px-2.5 py-1.5 text-concrete/70 cursor-pointer"
+              >
+                От м. Балтийская
+              </button>
+            </div>
+            <div class="inline-flex rounded border border-lineDark overflow-hidden text-[11px] font-mono">
+              <button
+                type="button"
+                data-ym-layer="scheme"
+                onclick="setYmapLayer('scheme')"
+                class="ym-layer-btn px-2.5 py-1.5 bg-concrete text-graphite cursor-pointer"
+              >
+                Схема
+              </button>
+              <button
+                type="button"
+                data-ym-layer="hybrid"
+                onclick="setYmapLayer('hybrid')"
+                class="ym-layer-btn px-2.5 py-1.5 text-concrete/70 cursor-pointer"
+              >
+                Гибрид
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       8. MINIMALIST FOOTER (DARK GRAPHITE #111214)
+  ========================================================== -->
+  <footer class="bg-graphite py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="font-sans font-extrabold text-lg tracking-[0.06em] text-concrete">БОКС 09</span>
+          <span class="font-mono text-xs text-concrete/45">· Санкт-Петербург</span>
+        </div>
+        <p class="font-mono text-xs text-concrete/55 mt-1.5">
+          наб. Обводного канала, 134, к. 71 · Ежедневно 10:00–21:00
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5 sm:gap-7 font-mono text-xs text-concrete/70">
+        <a href="tel:+78124090971" class="hover:text-concrete transition-colors">+7 (812) 409-09-71</a>
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="hover:text-caliper transition-colors">
+          Telegram-канал
+        </a>
+        <span class="text-concrete/40">© БОКС 09 · Санкт-Петербург</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CASE DETAILS MODAL («КАРТОЧКА КЕЙСА + КАРТА ЗАМЕРОВ ЛКП»)
+  ========================================================== -->
+  <div
+    id="case-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-graphite/82 backdrop-blur-[2px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="case-modal-title"
+  >
+    <div class="bg-concrete text-graphite border border-lineLight rounded max-w-3xl w-full max-h-[90vh] overflow-y-auto fade-in-up shadow-2xl">
+      <!-- Sticky Modal Header -->
+      <div class="sticky top-0 z-10 bg-concrete/95 backdrop-blur-sm px-6 py-4 border-b border-lineLight flex items-start justify-between gap-4">
+        <div>
+          <p id="case-modal-meta" class="font-mono text-[11px] uppercase tracking-[0.14em] text-caliper">
+            Карточка кейса
+          </p>
+          <h3 id="case-modal-title" class="font-sans text-2xl sm:text-[26px] font-bold text-graphite leading-tight mt-0.5">
+            Автомобиль
+          </h3>
+        </div>
+        <button
+          id="case-modal-close"
+          type="button"
+          aria-label="Закрыть карточку кейса"
+          class="p-1.5 rounded text-graphite/60 hover:text-graphite hover:bg-concreteDim transition-colors cursor-pointer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Dynamic Body -->
+      <div id="case-modal-body" class="p-6 space-y-6">
+        <!-- Populated on click -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+  ========================================================== -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded bg-graphite text-concrete border border-lineDark font-mono text-xs tracking-wide shadow-xl opacity-0 pointer-events-none transition-all duration-200 translate-y-2"
+    role="status"
+    aria-live="polite"
+  >
+    Готово
+  </div>
+
+  <!-- =========================================================
+       100% CLEAN SELF-CONTAINED JAVASCRIPT
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------
+         1. DATA DEFINITIONS
+      ------------------------------------------------------------ */
+      const VEHICLE_CLASSES = [
+        {
+          id: 'class1',
+          short: 'I класс',
+          label: 'Купе / Спорткар',
+          mult: 1.0,
+          examples: 'Ferrari, Porsche 911, BMW M4',
+        },
+        {
+          id: 'class2',
+          short: 'II класс',
+          label: 'Бизнес / Фастбэк / Кроссовер',
+          mult: 1.15,
+          examples: 'BMW M5, Porsche Panamera, Tesla, Audi RS6',
+        },
+        {
+          id: 'class3',
+          short: 'III класс',
+          label: 'Внедорожник / G-Class',
+          mult: 1.3,
+          examples: 'Mercedes-AMG G 63, Range Rover, X7',
+        },
+      ];
+
+      const SERVICES = [
+        {
+          id: 'ppf-risk',
+          code: '01',
+          name: 'Оклейка зоны риска полиуретаном',
+          detail: 'PPF 200 мкм: капот, передний бампер, передние крылья, фары, зеркала и стойки.',
+          basePrice: 75000,
+          durationLabel: '1 день',
+          hours: 10,
+          exclusiveWith: 'ppf-full',
+        },
+        {
+          id: 'ppf-full',
+          code: '02',
+          name: 'Полная оклейка кузова полиуретаном (глянец или сатин)',
+          detail: 'Полная защита всех окрашенных элементов с подворотом без реза по лаку.',
+          basePrice: 215000,
+          durationLabel: '4 дня',
+          hours: 40,
+          exclusiveWith: 'ppf-risk',
+        },
+        {
+          id: 'polish',
+          code: '03',
+          name: 'Восстановительная полировка кузова',
+          detail: '2–3 прохода пастами без силиконов, удаление до 95% риски без голограмм.',
+          basePrice: 26000,
+          durationLabel: '1 день',
+          hours: 10,
+        },
+        {
+          id: 'ceramic',
+          code: '04',
+          name: 'Керамическое покрытие кузова',
+          detail: '2 слоя 9H с инфракрасной сушкой + антидождь на переднюю полусферу.',
+          basePrice: 24000,
+          durationLabel: '1 день',
+          hours: 8,
+        },
+        {
+          id: 'interior',
+          code: '05',
+          name: 'Детейлинг-химчистка салона с консервацией кожи',
+          detail: 'Глубокая чистка кожи, алькантары, ковролина и матовый защитный состав.',
+          basePrice: 18000,
+          durationLabel: '1 день',
+          hours: 10,
+        },
+        {
+          id: 'antichrome',
+          code: '06',
+          name: 'Антихром молдингов, решётки и покраска шильдиков',
+          detail: 'Оклейка или окрас хромированных элементов в глубокий чёрный глянец.',
+          basePrice: 16000,
+          durationLabel: '1 день',
+          hours: 8,
+        },
+        {
+          id: 'arches-noise',
+          code: '07',
+          name: 'Шумоизоляция 4 колёсных арок снаружи',
+          detail: 'Снятие подкрылков, виброизоляция металла и нанесение жидких подкрылков.',
+          basePrice: 22000,
+          durationLabel: '1 день',
+          hours: 8,
+        },
+        {
+          id: 'optics',
+          code: '08',
+          name: 'Полировка и бронирование передней оптики + ПТФ',
+          detail: 'Восстановление прозрачности фар и оклейка прозрачным полиуретаном 200 мкм.',
+          basePrice: 9500,
+          durationLabel: '3 часа',
+          hours: 3,
+        },
+      ];
+
+      const CASE_FILTERS = [
+        { id: 'all', label: 'Все (6)' },
+        { id: 'ppf', label: 'Полиуретан PPF' },
+        { id: 'polish', label: 'Полировка + Керамика' },
+        { id: 'complex', label: 'Комплекс' },
+      ];
+
+      const CASES = [
+        {
+          id: 'tesla-dual-motor',
+          code: '#09-412',
+          model: 'Tesla Dual Motor',
+          year: '2024',
+          category: 'ppf',
+          tag: 'Полиуретан PPF',
+          summary: 'Полная оклейка кузова полиуретаном + антихром молдингов, стоек и рамок.',
+          duration: '4 дня',
+          priceText: '258 000 ₽',
+          master: 'Дмитрий Соколов (пост 01)',
+          photo: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1000&q=85',
+          materials: ['XPEL Ultimate Plus 200 мкм', 'Oracal 970 Black Gloss', 'Gyeon Q2 PPF'],
+          workList: [
+            'Детейлинг-мойка с удалением битума и металлических вкраплений',
+            'Арматурный разбор боковых камер, дверных ручек и накладок',
+            'Полная оклейка кузова полиуретаном 200 мкм с подворотом без реза по лаку',
+            'Антихром оконных молдингов, стоек и покраска эмблем в чёрный глянец',
+          ],
+          lkp: [
+            { part: 'Капот', before: '108 мкм', after: '108 мкм + 200 мкм PPF' },
+            { part: 'Крыша', before: 'панорама', after: 'панорама + антидождь' },
+            { part: 'Передние крылья', before: '112 мкм', after: '112 мкм + 200 мкм PPF' },
+            { part: 'Двери', before: '114 мкм', after: '114 мкм + 200 мкм PPF' },
+            { part: 'Крышка багажника', before: '110 мкм', after: '110 мкм + 200 мкм PPF' },
+          ],
+          presetClass: 'class2',
+          presetServices: ['ppf-full', 'antichrome'],
+        },
+        {
+          id: 'porsche-panamera',
+          code: '#09-409',
+          model: 'Porsche Panamera',
+          year: '2024',
+          category: 'ppf',
+          tag: 'Полиуретан PPF',
+          summary: 'Коррекционная полировка лака и полная защита кузова полиуретаном PPF 200 мкм.',
+          duration: '4 дня',
+          priceText: '274 000 ₽',
+          master: 'Артём Громов (пост 02)',
+          photo: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85',
+          materials: ['LLumar Valor 200 мкм', 'Rupes D-A System', 'Gyeon Q2 PPF EVO'],
+          workList: [
+            'Контрольный замер ЛКП толщиномером Etari по 48 точкам',
+            'Бережная 2-шаговая полировка для удаления риски до оклейки',
+            'Полная защита кузова, матричной оптики и глянцевых стоек плёнкой 200 мкм',
+            'Финальная проверка подворотов и гидрофобный топ-слой поверх полиуретана',
+          ],
+          lkp: [
+            { part: 'Капот', before: '122 мкм', after: '120 мкм + 200 мкм PPF' },
+            { part: 'Крыша', before: '120 мкм', after: '118 мкм + 200 мкм PPF' },
+            { part: 'Передние крылья', before: '124 мкм', after: '122 мкм + 200 мкм PPF' },
+            { part: 'Двери', before: '121 мкм', after: '119 мкм + 200 мкм PPF' },
+            { part: 'Крышка багажника', before: '119 мкм', after: '117 мкм + 200 мкм PPF' },
+          ],
+          presetClass: 'class2',
+          presetServices: ['ppf-full', 'polish'],
+        },
+        {
+          id: 'bmw-m5',
+          code: '#09-405',
+          model: 'BMW M5 Competition',
+          year: '2024',
+          category: 'polish',
+          tag: 'Полировка + Керамика',
+          summary: 'Восстановительная коррекция ЛКП, зона риска в полиуретан и 2 слоя керамики 9H.',
+          duration: '2 дня',
+          priceText: '138 000 ₽',
+          master: 'Дмитрий Соколов (пост 01)',
+          photo: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=85',
+          materials: ['LLumar Platinum Gloss 200 мкм', 'Koch Chemie H9 / M3', 'Gyeon Q2 Syncro EVO (2 слоя)'],
+          workList: [
+            '3-этапная коррекция ЛКП с удалением паутинки и голограмм под лампой 4500K',
+            'Оклейка передней зоны риска, фар, зеркал и порогов полиуретаном 200 мкм',
+            'Нанесение 2 слоёв керамики 9H с ИК-сушкой и термостойкой керамики на диски',
+            'Антидождь на переднюю полусферу и финальная инспекция перед выдачей',
+          ],
+          lkp: [
+            { part: 'Капот', before: '127 мкм', after: '124 мкм + 200 мкм PPF' },
+            { part: 'Крыша', before: 'карбон', after: 'карбон + 200 мкм PPF' },
+            { part: 'Передние крылья', before: '128 мкм', after: '125 мкм + 200 мкм PPF' },
+            { part: 'Двери', before: '126 мкм', after: '123 мкм (−3 мкм)' },
+            { part: 'Крышка багажника', before: '124 мкм', after: '121 мкм (−3 мкм)' },
+          ],
+          presetClass: 'class2',
+          presetServices: ['ppf-risk', 'polish', 'ceramic'],
+        },
+        {
+          id: 'mercedes-g63',
+          code: '#09-401',
+          model: 'Mercedes-AMG G 63',
+          year: '2024',
+          category: 'complex',
+          tag: 'Комплекс',
+          summary: 'Комплекс: полиуретан передней части, химчистка салона, шумоизоляция арок.',
+          duration: '3 дня',
+          priceText: '178 000 ₽',
+          master: 'Илья Морозов (пост 03)',
+          photo: 'https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=1000&q=85',
+          materials: ['XPEL Ultimate Plus 200 мкм', 'Colourlock Leather Shield', 'STP Aero + Жидкие подкрылки'],
+          workList: [
+            'Оклейка передней части, рамки лобового стекла и расширителей в PPF',
+            'Детейлинг-химчистка салона с консервацией кожи Nappa без блеска',
+            'Внешняя шумоизоляция всех 4 колёсных арок в два слоя',
+            'Защита оптики, поворотников на крыльях и противотуманок',
+          ],
+          lkp: [
+            { part: 'Капот', before: '134 мкм', after: '134 мкм + 200 мкм PPF' },
+            { part: 'Крыша', before: '131 мкм', after: '131 мкм (завод)' },
+            { part: 'Передние крылья', before: '133 мкм', after: '133 мкм + 200 мкм PPF' },
+            { part: 'Двери', before: '132 мкм', after: '132 мкм (завод)' },
+            { part: 'Крышка багажника', before: '130 мкм', after: '130 мкм (завод)' },
+          ],
+          presetClass: 'class3',
+          presetServices: ['ppf-risk', 'interior', 'arches-noise'],
+        },
+        {
+          id: 'audi-rs6',
+          code: '#09-397',
+          model: 'Audi RS6 Avant',
+          year: '2023',
+          category: 'polish',
+          tag: 'Полировка + Керамика',
+          summary: 'Глубокая восстановительная полировка + 2 слоя керамики + антидождь.',
+          duration: '2 дня',
+          priceText: '64 000 ₽',
+          master: 'Артём Громов (пост 02)',
+          photo: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1000&q=85',
+          materials: ['Koch Chemie H9 / F6 / M3', 'Gyeon Q2 Mohs EVO (2 слоя)', 'Glaco Ultra (антидождь)'],
+          workList: [
+            'Полная деконтаминация кузова глиной и составами Iron/Tar',
+            'Восстановительная полировка твёрдого лака в 3 прохода без голограмм',
+            'Нанесение 2 слоёв керамики 9H с контролем под лампой 4500K',
+            'Гидрофобное покрытие на лобовое и передние боковые стёкла',
+          ],
+          lkp: [
+            { part: 'Капот', before: '129 мкм', after: '125 мкм (−4 мкм)' },
+            { part: 'Крыша', before: '125 мкм', after: '122 мкм (−3 мкм)' },
+            { part: 'Передние крылья', before: '127 мкм', after: '124 мкм (−3 мкм)' },
+            { part: 'Двери', before: '126 мкм', after: '123 мкм (−3 мкм)' },
+            { part: 'Крышка багажника', before: '124 мкм', after: '121 мкм (−3 мкм)' },
+          ],
+          presetClass: 'class2',
+          presetServices: ['polish', 'ceramic'],
+        },
+        {
+          id: 'ferrari',
+          code: '#09-394',
+          model: 'Ferrari',
+          year: '2024',
+          category: 'complex',
+          tag: 'Комплекс',
+          summary: 'Премиальная полная оклейка глянцевым полиуретаном + защита карбона и салона.',
+          duration: '5 дней',
+          priceText: '315 000 ₽',
+          master: 'Илья Морозов (пост 03)',
+          photo: 'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1000&q=85',
+          materials: ['XPEL Ultimate Plus 200 мкм', 'Colourlock Leather Shield', 'Gyeon Q2 PPF'],
+          workList: [
+            'Полная оклейка кузова глянцевым полиуретаном 200 мкм с глубоким подворотом',
+            'Защита наружных карбоновых сплиттеров, диффузора и зеркал в PPF',
+            'Детейлинг-чистка и консервация натуральной кожи салона и алькантары',
+            'Бронирование передней оптики и контрольный осмотр швов через 24 часа',
+          ],
+          lkp: [
+            { part: 'Передняя крышка', before: '132 мкм', after: '132 мкм + 200 мкм PPF' },
+            { part: 'Крыша', before: '130 мкм', after: '130 мкм + 200 мкм PPF' },
+            { part: 'Передние крылья', before: '135 мкм', after: '135 мкм + 200 мкм PPF' },
+            { part: 'Двери', before: '133 мкм', after: '133 мкм + 200 мкм PPF' },
+            { part: 'Задние крылья / диффузор', before: '134 мкм / карбон', after: '134 мкм + 200 мкм PPF' },
+          ],
+          presetClass: 'class1',
+          presetServices: ['ppf-full', 'interior'],
+        },
+      ];
+
+      const BOOKING_SLOTS = [
+        { id: 'slot-1', label: 'Завтра · 10:00', note: 'Пост 01' },
+        { id: 'slot-2', label: 'Чт · 14:00', note: 'Пост 02' },
+        { id: 'slot-3', label: 'Пт · 11:00', note: 'Пост 01' },
+        { id: 'slot-4', label: 'Сб · 12:00', note: 'Пост 03' },
+      ];
+
+      /* -----------------------------------------------------------
+         2. APPLICATION STATE
+      ------------------------------------------------------------ */
+      let selectedClassId = 'class2'; // II класс active by default
+      let selectedServiceIds = ['ppf-risk', 'ceramic']; // Pre-selected 2 services
+      let activeCaseFilter = 'all';
+      let selectedSlotId = 'slot-1';
+      let lastTicketClipboard = '';
+      let toastTimer = null;
+
+      // Yandex Map interactive state
+      let ymZoom = 1.06;
+      let ymTx = -42;
+      let ymTy = -16;
+      let ymDragging = false;
+      let ymStartX = 0;
+      let ymStartY = 0;
+      let ymBaseTx = 0;
+      let ymBaseTy = 0;
+
+      /* -----------------------------------------------------------
+         3. HELPERS
+      ------------------------------------------------------------ */
+      function formatRub(amount) {
+        return Number(amount).toLocaleString('ru-RU') + ' ₽';
+      }
+
+      function getCurrentClass() {
+        return VEHICLE_CLASSES.find((c) => c.id === selectedClassId) || VEHICLE_CLASSES[1];
+      }
+
+      function getServicePrice(service) {
+        const mult = getCurrentClass().mult;
+        // Round neatly to nearest 500 ₽
+        return Math.round((service.basePrice * mult) / 500) * 500;
+      }
+
+      function computeEstimate() {
+        const items = SERVICES.filter((s) => selectedServiceIds.includes(s.id));
+        const total = items.reduce((sum, s) => sum + getServicePrice(s), 0);
+        const totalHours = items.reduce((sum, s) => sum + s.hours, 0);
+
+        let durationText = '—';
+        if (items.length > 0) {
+          if (totalHours <= 4) {
+            durationText = '3–4 часа';
+          } else {
+            // Parallel work optimization when multiple items chosen
+            const effectiveHours = items.length >= 2 ? totalHours * 0.85 : totalHours;
+            const days = Math.max(1, Math.round(effectiveHours / 9));
+            if (days === 1) durationText = '1 день';
+            else if (days >= 2 && days <= 4) durationText = `${days} дня`;
+            else durationText = `${days} дней`;
+          }
+        }
+
+        return { items, total, durationText };
+      }
+
+      function showToast(text) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = text;
+        el.classList.remove('opacity-0', 'translate-y-2');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2500);
+      }
+
+      function copyToClipboard(text, message) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(message);
+        } catch (err) {
+          showToast('Скопируйте вручную: ' + text);
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      /* -----------------------------------------------------------
+         4. BEFORE / AFTER SLIDER LOGIC
+      ------------------------------------------------------------ */
+      function setBaPercent(pct) {
+        const clamped = Math.max(5, Math.min(95, pct));
+        const beforeLayer = document.getElementById('ba-before-layer');
+        const divider = document.getElementById('ba-divider');
+        const slider = document.getElementById('ba-slider');
+        if (!beforeLayer || !divider || !slider) return;
+
+        beforeLayer.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+        divider.style.left = `${clamped}%`;
+        slider.setAttribute('aria-valuenow', String(Math.round(clamped)));
+      }
+      window.setBaPercent = setBaPercent;
+
+      function initBeforeAfterSlider() {
+        const slider = document.getElementById('ba-slider');
+        if (!slider) return;
+
+        let active = false;
+        const updateFromX = (clientX) => {
+          const rect = slider.getBoundingClientRect();
+          const pct = ((clientX - rect.left) / rect.width) * 100;
+          setBaPercent(pct);
+        };
+
+        slider.addEventListener('pointerdown', (e) => {
+          active = true;
+          slider.setPointerCapture(e.pointerId);
+          updateFromX(e.clientX);
+        });
+        slider.addEventListener('pointermove', (e) => {
+          if (!active) return;
+          updateFromX(e.clientX);
+        });
+        const stop = () => {
+          active = false;
+        };
+        slider.addEventListener('pointerup', stop);
+        slider.addEventListener('pointercancel', stop);
+
+        slider.addEventListener('keydown', (e) => {
+          const current = Number(slider.getAttribute('aria-valuenow')) || 50;
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            setBaPercent(current - 5);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            setBaPercent(current + 5);
+          }
+        });
+      }
+
+      /* -----------------------------------------------------------
+         5. CALCULATOR RENDERING & HANDLERS
+      ------------------------------------------------------------ */
+      function renderClassSelector() {
+        const container = document.getElementById('class-selector');
+        if (!container) return;
+
+        container.innerHTML = VEHICLE_CLASSES.map((cls, idx) => {
+          const active = cls.id === selectedClassId;
+          const borderCls = idx > 0 ? 'border-t sm:border-t-0 sm:border-l border-lineLight' : '';
+          return `
+            <button
+              type="button"
+              onclick="selectVehicleClass('${cls.id}')"
+              class="text-left p-4 sm:p-5 transition-colors cursor-pointer ${borderCls} ${
+                active
+                  ? 'bg-graphite text-concrete'
+                  : 'bg-concreteCard text-graphite hover:bg-concrete'
+              }"
+            >
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono text-[11px] uppercase tracking-wider ${
+                  active ? 'text-caliper font-semibold' : 'text-graphite/55'
+                }">
+                  ${cls.short}
+                </span>
+                <span class="font-mono text-xs px-1.5 py-0.5 rounded ${
+                  active ? 'bg-graphiteCard text-concrete/85 border border-lineDark' : 'bg-concrete text-graphite/70'
+                }">
+                  ×${cls.mult.toFixed(2).replace(/\.00$/, '.0')}
+                </span>
+              </div>
+              <div class="font-sans text-base font-bold leading-snug">
+                ${cls.label}
+              </div>
+              <div class="font-mono text-[11px] mt-1 truncate ${
+                active ? 'text-concrete/55' : 'text-graphite/50'
+              }">
+                ${cls.examples}
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderServicesList() {
+        const container = document.getElementById('services-list');
+        if (!container) return;
+
+        container.innerHTML = SERVICES.map((srv) => {
+          const checked = selectedServiceIds.includes(srv.id);
+          const price = getServicePrice(srv);
+
+          return `
+            <button
+              type="button"
+              onclick="toggleService('${srv.id}')"
+              class="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 transition-colors cursor-pointer ${
+                checked ? 'bg-concrete/90' : 'bg-concreteCard hover:bg-concrete/55'
+              }"
+            >
+              <div class="flex items-start gap-3.5 min-w-0">
+                <span
+                  class="mt-0.5 w-5 h-5 rounded border flex items-center justify-center shrink-0 transition-colors ${
+                    checked
+                      ? 'bg-caliper border-caliper text-concrete'
+                      : 'border-graphite/35 bg-white'
+                  }"
+                >
+                  ${
+                    checked
+                      ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+                      : ''
+                  }
+                </span>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded border ${
+                      checked
+                        ? 'border-caliper/40 text-caliper bg-caliper/5 font-semibold'
+                        : 'border-lineLight text-graphite/50'
+                    }">
+                      #${srv.code}
+                    </span>
+                    <span class="font-mono text-[11px] text-graphite/55">${srv.durationLabel}</span>
+                  </div>
+                  <h3 class="font-sans text-[15px] sm:text-base font-bold text-graphite leading-snug">
+                    ${srv.name}
+                  </h3>
+                  <p class="text-xs sm:text-[13px] text-graphite/65 leading-relaxed mt-1">
+                    ${srv.detail}
+                  </p>
+                </div>
+              </div>
+
+              <div class="text-right shrink-0 pt-0.5">
+                <span class="block font-mono text-sm sm:text-base font-bold text-graphite whitespace-nowrap">
+                  ${formatRub(price)}
+                </span>
+                <span class="block font-mono text-[10px] uppercase tracking-wider mt-1 ${
+                  checked ? 'text-caliper font-semibold' : 'text-graphite/45'
+                }">
+                  ${checked ? 'Выбрано' : '+ В смету'}
+                </span>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderSummarySheet() {
+        const cls = getCurrentClass();
+        const { items, total, durationText } = computeEstimate();
+
+        const badgeEl = document.getElementById('summary-class-badge');
+        const listEl = document.getElementById('summary-items');
+        const countEl = document.getElementById('summary-count');
+        const durEl = document.getElementById('summary-duration');
+        const totalEl = document.getElementById('summary-total');
+        const ctaBtn = document.getElementById('sync-to-booking-btn');
+
+        if (badgeEl) {
+          badgeEl.textContent = `${cls.short} · ×${cls.mult.toFixed(2).replace(/\.00$/, '.0')}`;
+        }
+
+        if (listEl) {
+          if (items.length === 0) {
+            listEl.innerHTML = `
+              <p class="text-sm text-graphite/55 py-4">
+                Отметьте нужные услуги слева — здесь автоматически соберётся предварительный расчёт.
+              </p>
+            `;
+          } else {
+            listEl.innerHTML = items
+              .map(
+                (srv) => `
+                <div class="flex items-start justify-between gap-3 text-sm">
+                  <div class="min-w-0">
+                    <span class="font-mono text-[10px] text-caliper font-semibold mr-1.5">#${srv.code}</span>
+                    <span class="text-graphite font-medium leading-snug">${srv.name}</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="font-mono text-xs font-semibold text-graphite whitespace-nowrap">
+                      ${formatRub(getServicePrice(srv))}
+                    </span>
+                    <button
+                      type="button"
+                      onclick="removeServiceFromSummary('${srv.id}')"
+                      aria-label="Убрать услугу"
+                      class="w-5 h-5 rounded border border-lineLight text-graphite/50 hover:text-caliper hover:border-caliper flex items-center justify-center text-xs leading-none cursor-pointer"
+                    >
+                      ×
+                    </button>
+                  </div>
+                </div>
+              `
+              )
+              .join('');
+          }
+        }
+
+        if (countEl) countEl.textContent = String(items.length);
+        if (durEl) durEl.textContent = durationText;
+        if (totalEl) totalEl.textContent = formatRub(total);
+        if (ctaBtn) ctaBtn.disabled = items.length === 0;
+
+        syncBookingSummary();
+      }
+
+      window.selectVehicleClass = function (classId) {
+        selectedClassId = classId;
+        renderClassSelector();
+        renderServicesList();
+        renderSummarySheet();
+      };
+
+      window.toggleService = function (serviceId) {
+        const srv = SERVICES.find((s) => s.id === serviceId);
+        if (!srv) return;
+
+        if (selectedServiceIds.includes(serviceId)) {
+          selectedServiceIds = selectedServiceIds.filter((id) => id !== serviceId);
+        } else {
+          if (srv.exclusiveWith && selectedServiceIds.includes(srv.exclusiveWith)) {
+            selectedServiceIds = selectedServiceIds.filter((id) => id !== srv.exclusiveWith);
+            showToast('Заменили формат оклейки PPF в смете');
+          }
+          selectedServiceIds.push(serviceId);
+        }
+        renderServicesList();
+        renderSummarySheet();
+      };
+
+      window.removeServiceFromSummary = function (serviceId) {
+        selectedServiceIds = selectedServiceIds.filter((id) => id !== serviceId);
+        renderServicesList();
+        renderSummarySheet();
+      };
+
+      /* -----------------------------------------------------------
+         6. 6-CAR JOURNAL PORTFOLIO & LKP MODAL
+      ------------------------------------------------------------ */
+      function renderCaseFilters() {
+        const bar = document.getElementById('cases-filter-bar');
+        if (!bar) return;
+
+        bar.innerHTML = CASE_FILTERS.map((f) => {
+          const active = f.id === activeCaseFilter;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${active}"
+              onclick="setCaseFilter('${f.id}')"
+              class="font-mono text-xs px-3.5 py-2 rounded border transition-colors cursor-pointer ${
+                active
+                  ? 'bg-caliper border-caliper text-concrete font-semibold'
+                  : 'border-lineDark bg-graphiteCard text-concrete/70 hover:text-concrete hover:border-concrete/40'
+              }"
+            >
+              ${f.label}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderCasesGrid() {
+        const grid = document.getElementById('cases-grid');
+        if (!grid) return;
+
+        const visibleCases =
+          activeCaseFilter === 'all'
+            ? CASES
+            : CASES.filter((c) => c.category === activeCaseFilter);
+
+        grid.innerHTML = visibleCases
+          .map(
+            (c) => `
+            <article
+              onclick="openCaseModal('${c.id}')"
+              class="group bg-graphiteCard border border-lineDark hover:border-concrete/45 rounded overflow-hidden flex flex-col justify-between transition-colors cursor-pointer"
+            >
+              <div>
+                <div class="relative overflow-hidden bg-graphite">
+                  <img
+                    src="${c.photo}"
+                    alt="${c.model} — выданный автомобиль БОКС 09"
+                    class="w-full aspect-[16/10] object-cover object-center photo-35mm group-hover:scale-[1.03] transition-transform duration-500"
+                    onerror="this.onerror=null;this.src='https://placehold.co/960x600/181A1E/F2F1ED?text=${encodeURIComponent(c.model)}';"
+                  />
+                  <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                    <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-1 rounded bg-graphite/88 border border-lineDark text-concrete">
+                      ${c.code}
+                    </span>
+                    <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-1 rounded bg-graphite/88 border border-caliper/70 text-concrete">
+                      ${c.tag}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="p-5">
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-concrete/50 mb-1.5">
+                    <span>${c.year}</span>
+                    <span>Замеры ЛКП Etari</span>
+                  </div>
+                  <h3 class="font-sans text-xl font-bold text-concrete leading-snug mb-2 group-hover:text-caliper transition-colors">
+                    ${c.model}
+                  </h3>
+                  <p class="text-sm text-concrete/70 leading-relaxed">
+                    ${c.summary}
+                  </p>
+                </div>
+              </div>
+
+              <div class="px-5 py-3.5 border-t border-lineDark flex items-center justify-between font-mono text-xs">
+                <span class="text-concrete/55">${c.duration} · ${c.priceText}</span>
+                <span class="text-caliper font-semibold group-hover:translate-x-0.5 transition-transform">
+                  Карта ЛКП →
+                </span>
+              </div>
+            </article>
+          `
+          )
+          .join('');
+      }
+
+      window.setCaseFilter = function (filterId) {
+        activeCaseFilter = filterId;
+        renderCaseFilters();
+        renderCasesGrid();
+      };
+
+      window.openCaseModal = function (caseId) {
+        const c = CASES.find((item) => item.id === caseId);
+        if (!c) return;
+
+        document.getElementById('case-modal-meta').textContent = `Карточка кейса ${c.code} · ${c.tag} · ${c.year}`;
+        document.getElementById('case-modal-title').textContent = c.model;
+
+        const lkpRows = c.lkp
+          .map(
+            (row) => `
+            <tr class="border-b border-lineLight last:border-b-0">
+              <td class="py-2.5 pr-3 text-graphite/75 font-medium">${row.part}</td>
+              <td class="py-2.5 px-3 font-mono text-graphite/70">${row.before}</td>
+              <td class="py-2.5 pl-3 font-mono font-semibold text-graphite text-right">${row.after}</td>
+            </tr>
+          `
+          )
+          .join('');
+
+        document.getElementById('case-modal-body').innerHTML = `
+          <div class="rounded overflow-hidden border border-lineLight bg-graphite">
+            <img
+              src="${c.photo}"
+              alt="${c.model}"
+              class="w-full aspect-[16/9] object-cover object-center photo-35mm"
+              onerror="this.onerror=null;this.src='https://placehold.co/1000x560/181A1E/F2F1ED?text=${encodeURIComponent(c.model)}';"
+            />
+          </div>
+
+          <!-- Key Specs -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded bg-concreteCard border border-lineLight">
+              <span class="block font-mono text-[10px] uppercase tracking-wider text-graphite/50">Мастер бокса</span>
+              <span class="block font-sans text-sm font-bold text-graphite mt-1">${c.master}</span>
+            </div>
+            <div class="p-3.5 rounded bg-concreteCard border border-lineLight">
+              <span class="block font-mono text-[10px] uppercase tracking-wider text-graphite/50">Срок в работе</span>
+              <span class="block font-mono text-sm font-bold text-graphite mt-1">${c.duration}</span>
+            </div>
+            <div class="p-3.5 rounded bg-concreteCard border border-lineLight">
+              <span class="block font-mono text-[10px] uppercase tracking-wider text-graphite/50">Итоговый чек</span>
+              <span class="block font-mono text-sm font-bold text-caliper mt-1">${c.priceText}</span>
+            </div>
+          </div>
+
+          <!-- Work Breakdown & Materials -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            <div class="md:col-span-7">
+              <h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-graphite/55 mb-2.5">
+                Выполненный объём работ
+              </h4>
+              <ul class="space-y-2 text-sm text-graphite/85">
+                ${c.workList
+                  .map((w) => `<li class="flex items-start gap-2"><span class="text-caliper font-mono">—</span><span>${w}</span></li>`)
+                  .join('')}
+              </ul>
+            </div>
+
+            <div class="md:col-span-5">
+              <h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-graphite/55 mb-2.5">
+                Материалы и химия
+              </h4>
+              <div class="p-3.5 rounded bg-concreteCard border border-lineLight space-y-2 font-mono text-xs text-graphite/85">
+                ${c.materials.map((m) => `<div>• ${m}</div>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Structured LKP Thickness Table -->
+          <div class="bg-concreteCard border border-lineLight rounded p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-lineLight">
+              <h4 class="font-mono text-xs uppercase tracking-[0.12em] font-bold text-graphite">
+                Карта замеров ЛКП (толщиномер Etari, мкм)
+              </h4>
+              <span class="font-mono text-[11px] text-caliper">До / После выдачи</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-[13px] text-left">
+                <thead>
+                  <tr class="border-b border-lineLight font-mono text-[10px] uppercase tracking-wider text-graphite/50">
+                    <th class="py-2 pr-3">Элемент кузова</th>
+                    <th class="py-2 px-3">До работ</th>
+                    <th class="py-2 pl-3 text-right">На выдаче</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${lkpRows}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Load into calculator CTA -->
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="font-mono text-[11px] text-graphite/60">
+              Можно перенести этот набор услуг в смету и рассчитать под свой авто
+            </span>
+            <button
+              type="button"
+              onclick="loadCaseIntoCalculator('${c.id}')"
+              class="px-5 py-3 rounded bg-caliper text-concrete text-xs font-mono uppercase tracking-wider font-semibold hover:bg-graphite transition-colors cursor-pointer shrink-0"
+            >
+              Перенести в смету
+            </button>
+          </div>
+        `;
+
+        const modal = document.getElementById('case-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      };
+
+      function closeCaseModal() {
+        const modal = document.getElementById('case-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      window.loadCaseIntoCalculator = function (caseId) {
+        const c = CASES.find((item) => item.id === caseId);
+        if (!c) return;
+        selectedClassId = c.presetClass;
+        selectedServiceIds = [...c.presetServices];
+        renderClassSelector();
+        renderServicesList();
+        renderSummarySheet();
+        closeCaseModal();
+        document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+        showToast(`Комплекс «${c.model}» перенесён в смету`);
+      };
+
+      /* -----------------------------------------------------------
+         7. BOOKING SLOTS & TICKET «ТАЛОН ЗАЕЗДА №09-418»
+      ------------------------------------------------------------ */
+      function renderBookingSlots() {
+        const container = document.getElementById('slot-chips');
+        if (!container) return;
+
+        container.innerHTML = BOOKING_SLOTS.map((slot) => {
+          const active = slot.id === selectedSlotId;
+          return `
+            <button
+              type="button"
+              onclick="selectBookingSlot('${slot.id}')"
+              class="p-3 rounded border text-left transition-colors cursor-pointer ${
+                active
+                  ? 'bg-graphite border-graphite text-concrete'
+                  : 'bg-concrete border-lineLight text-graphite hover:border-graphite/50'
+              }"
+            >
+              <span class="block font-mono text-xs font-semibold">${slot.label}</span>
+              <span class="block font-mono text-[10px] mt-1 ${
+                active ? 'text-caliper' : 'text-graphite/55'
+              }">
+                ${slot.note} · Свободно
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      window.selectBookingSlot = function (slotId) {
+        selectedSlotId = slotId;
+        renderBookingSlots();
+      };
+
+      function syncBookingSummary() {
+        const cls = getCurrentClass();
+        const { items, total, durationText } = computeEstimate();
+        const listEl = document.getElementById('booking-synced-list');
+        const metaEl = document.getElementById('booking-synced-meta');
+        const totalEl = document.getElementById('booking-synced-total');
+
+        if (!listEl || !metaEl || !totalEl) return;
+
+        if (items.length === 0) {
+          listEl.textContent = 'Осмотр кузова под лампой и подбор комплекса на месте';
+          metaEl.textContent = `${cls.short}: ${cls.label}`;
+          totalEl.textContent = 'По осмотру';
+        } else {
+          listEl.textContent = items.map((s) => s.name).join(' · ');
+          metaEl.textContent = `${cls.short} (${cls.label}) · Срок: ${durationText}`;
+          totalEl.textContent = formatRub(total);
+        }
+      }
+
+      /* -----------------------------------------------------------
+         8. INTERACTIVE YANDEX MAPS WIDGET
+      ------------------------------------------------------------ */
+      function applyYmapTransform() {
+        const vp = document.getElementById('ymap-viewport');
+        if (!vp) return;
+
+        const maxPanX = 270 * ymZoom;
+        const maxPanY = 180 * ymZoom;
+        ymTx = Math.max(-maxPanX, Math.min(maxPanX, ymTx));
+        ymTy = Math.max(-maxPanY, Math.min(maxPanY, ymTy));
+
+        const cx = 560;
+        const cy = 310;
+        const ox = cx * (1 - ymZoom) + ymTx;
+        const oy = cy * (1 - ymZoom) + ymTy;
+        vp.setAttribute('transform', `translate(${ox.toFixed(1)}, ${oy.toFixed(1)}) scale(${ymZoom.toFixed(3)})`);
+
+        const scaleLabel = document.getElementById('ym-scale-label');
+        const scaleBar = document.getElementById('ym-scale-bar');
+        if (scaleLabel && scaleBar) {
+          if (ymZoom >= 1.5) {
+            scaleLabel.textContent = '50 м';
+            scaleBar.style.width = `${Math.round(48 * (ymZoom / 1.5))}px`;
+          } else if (ymZoom <= 0.88) {
+            scaleLabel.textContent = '200 м';
+            scaleBar.style.width = `${Math.round(64 * (ymZoom / 0.88))}px`;
+          } else {
+            scaleLabel.textContent = '100 м';
+            scaleBar.style.width = `${Math.round(56 * ymZoom)}px`;
+          }
+        }
+      }
+
+      function zoomYmap(delta) {
+        ymZoom = Math.max(0.76, Math.min(2.0, +(ymZoom + delta).toFixed(2)));
+        applyYmapTransform();
+      }
+
+      window.centerYmap = function () {
+        ymZoom = 1.1;
+        ymTx = -46;
+        ymTy = -22;
+        applyYmapTransform();
+      };
+
+      window.setYmapMode = function (mode) {
+        const carRoute = document.getElementById('ym-route-car');
+        const walkRoute = document.getElementById('ym-route-walk');
+        const kppBadge = document.getElementById('ym-kpp-badge');
+        const etaEl = document.getElementById('ym-route-eta');
+        const labelEl = document.getElementById('ym-route-label');
+
+        if (carRoute && walkRoute) {
+          carRoute.classList.toggle('hidden', mode !== 'car');
+          walkRoute.classList.toggle('hidden', mode !== 'walk');
+        }
+        if (kppBadge) {
+          kppBadge.classList.toggle('hidden', mode !== 'car');
+        }
+        if (etaEl && labelEl) {
+          if (mode === 'car') {
+            labelEl.textContent = 'Заезд через КПП №2';
+            etaEl.textContent = '3 мин · 420 м';
+          } else {
+            labelEl.textContent = 'Пешком от м. Балтийская';
+            etaEl.textContent = '8 мин · 640 м';
+          }
+        }
+
+        document.querySelectorAll('.ym-mode-btn').forEach((btn) => {
+          const active = btn.dataset.ymMode === mode;
+          btn.classList.toggle('bg-[#2A7BF6]', active);
+          btn.classList.toggle('text-white', active);
+          if (!active) {
+            btn.classList.remove('bg-[#2A7BF6]', 'text-white');
+          }
+        });
+
+        if (mode === 'walk') {
+          ymZoom = 0.94;
+          ymTx = 52;
+          ymTy = -46;
+        } else {
+          ymZoom = 1.08;
+          ymTx = -42;
+          ymTy = -18;
+        }
+        applyYmapTransform();
+      };
+
+      window.setYmapLayer = function (layer) {
+        const canvas = document.getElementById('ymap-canvas');
+        if (canvas) {
+          canvas.classList.toggle('is-hybrid', layer === 'hybrid');
+        }
+
+        document.querySelectorAll('.ym-layer-btn').forEach((btn) => {
+          const active = btn.dataset.ymLayer === layer;
+          // Desktop white pill vs mobile dark strip styling
+          const isMobileBtn = Boolean(btn.closest('.sm\\:hidden'));
+          if (isMobileBtn) {
+            btn.classList.toggle('bg-concrete', active);
+            btn.classList.toggle('text-graphite', active);
+            btn.classList.toggle('text-concrete/70', !active);
+          } else {
+            btn.classList.toggle('bg-[#111214]', active);
+            btn.classList.toggle('text-white', active);
+            btn.classList.toggle('text-[#4B5563]', !active);
+          }
+        });
+      };
+
+      function initYandexMap() {
+        const canvas = document.getElementById('ymap-canvas');
+        if (!canvas) return;
+
+        applyYmapTransform();
+
+        canvas.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('button, a')) return;
+          ymDragging = true;
+          canvas.classList.add('is-dragging');
+          ymStartX = e.clientX;
+          ymStartY = e.clientY;
+          ymBaseTx = ymTx;
+          ymBaseTy = ymTy;
+          canvas.setPointerCapture(e.pointerId);
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+          if (!ymDragging) return;
+          const rect = canvas.getBoundingClientRect();
+          const ratio = 1120 / Math.max(rect.width, 320);
+          ymTx = ymBaseTx + (e.clientX - ymStartX) * ratio;
+          ymTy = ymBaseTy + (e.clientY - ymStartY) * ratio;
+          applyYmapTransform();
+        });
+
+        const endDrag = () => {
+          ymDragging = false;
+          canvas.classList.remove('is-dragging');
+        };
+        canvas.addEventListener('pointerup', endDrag);
+        canvas.addEventListener('pointercancel', endDrag);
+
+        document.getElementById('ymap-zoom-in').addEventListener('click', () => zoomYmap(0.2));
+        document.getElementById('ymap-zoom-out').addEventListener('click', () => zoomYmap(-0.2));
+        document.getElementById('ymap-recenter').addEventListener('click', () => window.centerYmap());
+        document.getElementById('ymap-copy-address-btn').addEventListener('click', () => {
+          copyToClipboard(
+            'Санкт-Петербург, наб. Обводного канала, 134, к. 71 (БОКС 09, въезд через КПП №2)',
+            'Адрес скопирован в буфер'
+          );
+        });
+      }
+
+      /* -----------------------------------------------------------
+         9. BOOTSTRAP ON DOM READY
+      ------------------------------------------------------------ */
+      document.addEventListener('DOMContentLoaded', () => {
+        try {
+          initBeforeAfterSlider();
+          renderClassSelector();
+          renderServicesList();
+          renderSummarySheet();
+          renderCaseFilters();
+          renderCasesGrid();
+          renderBookingSlots();
+          initYandexMap();
+        } catch (err) {
+          console.error('Initialization error:', err);
+        }
+
+        // Mobile header navigation
+        const mobileBtn = document.getElementById('mobile-nav-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        if (mobileBtn && mobileNav) {
+          mobileBtn.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+          document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+            link.addEventListener('click', () => mobileNav.classList.add('hidden'));
+          });
+        }
+
+        // Clear calculator selection
+        document.getElementById('clear-calc-btn').addEventListener('click', () => {
+          selectedServiceIds = [];
+          renderServicesList();
+          renderSummarySheet();
+          showToast('Выбор услуг сброшен');
+        });
+
+        // Clear estimate directly from booking form
+        document.getElementById('booking-clear-estimate-btn').addEventListener('click', () => {
+          selectedServiceIds = [];
+          renderServicesList();
+          renderSummarySheet();
+          showToast('Смета очищена — записаться можно просто на осмотр');
+        });
+
+        // Sync calculator CTA -> scroll to booking
+        document.getElementById('sync-to-booking-btn').addEventListener('click', () => {
+          syncBookingSummary();
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => {
+            const carInput = document.getElementById('input-car');
+            if (carInput) carInput.focus({ preventScroll: true });
+          }, 450);
+          showToast('Смета перенесена в форму записи');
+        });
+
+        // Booking form submission -> Reveal «ТАЛОН ЗАЕЗДА №09-418»
+        document.getElementById('booking-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const car = document.getElementById('input-car').value.trim();
+          const name = document.getElementById('input-name').value.trim();
+          const contact = document.getElementById('input-contact').value.trim();
+          const slot = BOOKING_SLOTS.find((s) => s.id === selectedSlotId) || BOOKING_SLOTS[0];
+          const cls = getCurrentClass();
+          const { items, total } = computeEstimate();
+
+          const servicesText =
+            items.length > 0
+              ? `${items.map((s) => s.name).join('; ')} (${cls.short}: ${cls.label})`
+              : 'Осмотр кузова под лампой и подбор комплекса на месте';
+          const sumText = items.length > 0 ? formatRub(total) : 'По итогам осмотра';
+
+          document.getElementById('ticket-slot').textContent = `${slot.label} (${slot.note})`;
+          document.getElementById('ticket-car').textContent = car;
+          document.getElementById('ticket-owner').textContent = `${name} · ${contact}`;
+          document.getElementById('ticket-sum').textContent = sumText;
+          document.getElementById('ticket-services').textContent = servicesText;
+
+          lastTicketClipboard =
+            `БОКС 09 — ТАЛОН ЗАЕЗДА №09-418 | Слот: ${slot.label} | Авто: ${car} | Работы: ${servicesText} | Смета: ${sumText} | Въезд через КПП №2 с наб. Обводного канала, д. 134, к. 71`;
+
+          document.getElementById('booking-form-card').classList.add('hidden');
+          document.getElementById('booking-ticket-card').classList.remove('hidden');
+          showToast('Талон заезда №09-418 сформирован');
+        });
+
+        document.getElementById('copy-ticket-btn').addEventListener('click', () => {
+          if (lastTicketClipboard) {
+            copyToClipboard(lastTicketClipboard, 'Талон №09-418 скопирован');
+          }
+        });
+
+        document.getElementById('new-booking-btn').addEventListener('click', () => {
+          document.getElementById('booking-ticket-card').classList.add('hidden');
+          document.getElementById('booking-form-card').classList.remove('hidden');
+        });
+
+        // Case modal close handlers
+        document.getElementById('case-modal-close').addEventListener('click', closeCaseModal);
+        document.getElementById('case-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'case-modal') closeCaseModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeCaseModal();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
